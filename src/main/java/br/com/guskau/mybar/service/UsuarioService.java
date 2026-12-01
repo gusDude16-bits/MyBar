@@ -1,0 +1,39 @@
+package br.com.guskau.mybar.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import br.com.guskau.mybar.dao.IUsuario;
+import br.com.guskau.mybar.model.Usuario;
+
+@Service
+public class UsuarioService {
+	
+	private IUsuario dao;
+	
+	public UsuarioService(IUsuario dao) {
+		this.dao = dao;
+	}
+	
+	public List<Usuario> listarUsuario() {
+		List<Usuario> lista = dao.findAll();
+		return lista;
+	}
+	
+	public Usuario criarUsuario(Usuario user) {
+		Usuario userNovo = dao.save(user);
+		return userNovo;
+	}
+	
+	public Usuario editarUsuario(Usuario user) {
+		Usuario userEditado = dao.save(user);
+		return userEditado;
+	}
+	
+	public boolean deletarUsuario(Integer codigo) {
+		dao.deleteById(codigo);
+		return true;
+	}
+	
+}

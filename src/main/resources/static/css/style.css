@@ -5,7 +5,7 @@
 }
 
 body {
-    background-color: rgb(0, 27, 44);
+    background-color: rgb(28, 0, 38);
     color: aliceblue;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin-top: 50px;
@@ -13,10 +13,11 @@ body {
 
 h1 {
     text-align: center;
+    margin-bottom: 20px;
 }
 
 .painel {
-    background-color: rgc(0, 57, 93);
+    background-color: rgb(103, 0, 126);
     width: 100%;
     max-width: 500px;
     margin: 0 auto;
@@ -32,7 +33,7 @@ h2 {
 
 .campo {
     display: grid;
-    grid-template-columns: 130px 1fr;
+    grid-template-columns: 1fr 2.5fr;
     align-items: center;
     gap: 10px;
     margin-bottom: 12px;
@@ -44,11 +45,11 @@ input, select {
     border: 1px solid transparent;
     border-radius: 6px;
     font: inherit;
-    color: rgb(27, 36, 48);
+    color: rgb(48, 35, 27);
 }
 
 input:focus, select:focus {
-    outline: 2px solid rgb(127, 196, 255);
+    outline: 2px solid rgb(164, 142, 255);
 }
 
 .acoes {
@@ -63,16 +64,21 @@ button {
     height: 34px;
     padding: 0 20px;
     border: none;
-    background-color: rgb(0, 120, 190);
+    background-color: rgb(214, 138, 76);
     color: white;
     font: inherit;
     cursor: pointer;
 }
 
 button:hover {
-    background-color: rgb(0, 140, 215);
+    background-color:  rgb(255, 172, 104);
 }
 
 a {
-    color: rgb(159, 211, 255);
+    color: rgb(237, 149, 105);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
 }
