@@ -16,7 +16,12 @@ public class UsuarioService {
 		this.dao = dao;
 	}
 	
-	public List<Usuario> listarUsuario() {
+	public List<Usuario> listarUsuario(String nome) {
+		if (nome != null && !nome.isBlank()) {
+			List<Usuario> lista = dao.findByNomeContaining(nome);
+			return lista;
+		}
+		
 		List<Usuario> lista = dao.findAll();
 		return lista;
 	}

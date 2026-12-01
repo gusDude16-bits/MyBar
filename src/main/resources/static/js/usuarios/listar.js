@@ -1,3 +1,5 @@
+const nome = document.querySelector("#nome");
+const formulario = document.querySelector("form"); 
 const corpoTabela = document.querySelector("#tabela-usuarios")
 const nomesPefil = {
     ADMINISTRADOR : "Administrador",
@@ -31,7 +33,7 @@ function desenharTabela(usuarios) {
 
 async function carregarUsuarios() {
     try {
-        const resposta =  await fetch("http://localhost:8080/usuarios");
+        const resposta =  await fetch("http://localhost:8080/usuarios?nome=" + nome.value);
 
         if (resposta.ok) {
             const usuarios = await resposta.json();
@@ -45,4 +47,7 @@ async function carregarUsuarios() {
     }
 }
 
-carregarUsuarios();
+formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    carregarUsuarios();
+});
