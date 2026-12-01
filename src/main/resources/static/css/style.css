@@ -20,9 +20,10 @@ h1 {
     background-color: rgb(103, 0, 126);
     width: 100%;
     max-width: 500px;
-    margin: 0 auto;
+    margin: 0 auto 20px;
     padding: 20px;
     border-radius: 8px;
+    overflow-x: auto;
 }
 
 h2 {
@@ -81,4 +82,34 @@ a {
 
 a:hover {
     text-decoration: underline;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.85rem;
+}
+
+th, td {
+    padding: 5px 20px;
+    text-align: left;
+    border-bottom: 1px solid aliceblue;
+}
+
+th:nth-child(2) {
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background-color: rgb(119, 87, 247);
+}
+
+.tabela {
+    background-color: rgb(103, 0, 126);
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
 }

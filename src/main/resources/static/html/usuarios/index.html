@@ -1,11 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <script src="../../js/usuarios/listar.js" defer></script>
+    <title>Gestão de Usuários</title>
 </head>
 <body>
-    
+    <section class="painel">
+        <h1>Tela de Gestão de Usuários</h1>
+        <h2>Pesquisa por tipo</h2>
+        <form>
+            <div class="campo">
+                <label for="nome">Nome</label>
+                <input id="nome" name="nome" type="text" maxlength="255" placeholder="Nome" required>
+            </div>
+            <div class="acoes">
+                <button type="submit">Pesquisar</button>
+                <a href="form.html">Novo Usuario</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="tabela">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nome</th>
+                    <th>Tipo</th>
+                    <th>Comandos</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-usuarios">
+                
+            </tbody>
+        </table>
+    </section>
 </body>
 </html>
