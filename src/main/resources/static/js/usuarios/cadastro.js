@@ -40,6 +40,7 @@ formulario.addEventListener("submit", async function (event) {
     
         if (resposta.ok) {
             limpar();
+            alert("Usuário cadastrado com sucesso!")
         } else {
             alert("Erro. Código: " + resposta.status);
             

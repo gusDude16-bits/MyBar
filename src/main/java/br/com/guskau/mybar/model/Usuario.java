@@ -1,9 +1,8 @@
 package br.com.guskau.mybar.model;
 
-import org.hibernate.annotations.Audited.Table;
-
 import br.com.guskau.mybar.model.enums.PerfilUsuario;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

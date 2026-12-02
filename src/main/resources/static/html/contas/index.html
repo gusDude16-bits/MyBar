@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../css/style.css">
+    <script src="../../js/contas/listar.js" defer></script>
     <title>Registro de Contas</title>
 </head>
 <body>
@@ -13,7 +14,7 @@
         <form>
             <div class="campo">
                 <label for="numero">Número da Conta</label>
-                <input id="numero" name="numero" type="text" maxlength="4" placeholder="Número da Conta">
+                <input id="numero" name="numero" type="number" maxlength="4" placeholder="Número da Conta" max="9999">
             </div>
             <div class="campo">
                 <label for="cpf">CPF</label>
@@ -26,7 +27,7 @@
             <div class="campo">
                 <label for="eh_aberta">Aberta?</label>
                 <select id="eh_aberta" name="eh_aberta">
-                    <option value="" selected>Selecione</option>
+                    <option value="" selected disabled>Selecione</option>
                     <option value="sim">Sim</option>
                     <option value="nao">Não</option>
                 </select>
@@ -36,6 +37,24 @@
                 <a href="form.html">Nova Conta</a>  
             </div>
         </form>
-    </section> 
+    </section>
+
+    <section class="tabela">
+        <table class="tabela_contas">
+            <thead>
+                <tr>
+                    <th>CPF</th>
+                    <th>Nome</th>
+                    <th>Celular</th>
+                    <th>Número</th>
+                    <th>Aberta?</th>
+                    <th>Comandos</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-usuarios">
+                
+            </tbody>
+        </table>
+    </section>
 </body>
 </html>

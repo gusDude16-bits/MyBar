@@ -8,4 +8,6 @@ import br.com.guskau.mybar.model.Usuario;
 
 public interface IUsuario extends JpaRepository<Usuario, Integer> {
 	List<Usuario> findByNomeContaining(String nome);
+
+	Usuario findByCodigo(Integer codigo);
 }

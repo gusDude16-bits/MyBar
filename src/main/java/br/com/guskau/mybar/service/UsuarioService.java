@@ -26,6 +26,11 @@ public class UsuarioService {
 		return lista;
 	}
 	
+	public Usuario encontrarPorCodigo(Integer codigo) {
+		Usuario user = dao.findByCodigo(codigo);
+		return user;
+	}
+	
 	public Usuario criarUsuario(Usuario user) {
 		Usuario userNovo = dao.save(user);
 		return userNovo;

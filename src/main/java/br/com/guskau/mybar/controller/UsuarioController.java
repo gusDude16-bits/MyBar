@@ -33,6 +33,11 @@ public class UsuarioController {
 		return ResponseEntity.status(200).body(usuarioService.listarUsuario(nome));
 	}
 	
+	@GetMapping("/{codigo}")
+	public ResponseEntity<Usuario> encontrarPorCodigo(@PathVariable Integer codigo) {
+		return ResponseEntity.status(200).body(usuarioService.encontrarPorCodigo(codigo));
+	}
+	
 	@PostMapping
 	public ResponseEntity<Usuario> criarUsuario(@RequestBody Usuario usuario) {
 		return ResponseEntity.status(201).body(usuarioService.criarUsuario(usuario));

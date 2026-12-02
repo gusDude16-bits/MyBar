@@ -8,13 +8,13 @@
     <title>Inclusão de Usuário</title>
 </head>
 <body>
-    <section class="painel">
+    <section class="painel registro-user">
         <h1>Tela de Registro de Usuários</h1>
         <h2>Registrar Usuário</h2>
         <form>
             <div class="campo">
                 <label for="codigo">Código</label>
-                <input id="codigo" name="codigo" type="number" max="9999" placeholder="Código" required>
+                <input id="codigo" name="codigo" type="number" max="9999" placeholder="Código" required maxlength="4">
             </div>
             <div class="campo">
                 <label for="nome">Nome</label>
@@ -40,6 +40,10 @@
             </div>
             <div class="acoes">
                 <button type="submit">Cadastrar</button>
+                <div>
+                    <label>Já cadastrado?</label>
+                    <a href="index.html">Procurar Usuário</a>
+                </div>
             </div>
         </form>
     </section>
