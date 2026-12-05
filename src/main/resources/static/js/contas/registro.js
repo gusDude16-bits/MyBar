@@ -57,25 +57,7 @@ async function carregarDados() {
     }
 }
 
-async function cadastrar_clientes() {
-    const resposta = await fetch("http://localhost:8080/clientes", {
-        method: "POST",
-        headers: {
-            "Accept": "application/json",
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            cpf : Icpf.value,
-            nome : Inome.value,
-            celular : Icelular.value,
-            sexo: Isexo.value
-        })
-    });
-
-    return resposta;
-}
-
-async function cadastrar_conta(cliente, usuario) {
+async function cadastrar_conta(cliente) {
     const resposta = await fetch("http://localhost:8080/contas", {
         method: "POST",
         headers: {
@@ -83,11 +65,18 @@ async function cadastrar_conta(cliente, usuario) {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            cliente_cpf : cliente,
+            cliente_cpf : {
+                cpf : Icpf.value,
+                nome : Inome.value,
+                celular : Icelular.value,
+                sexo: Isexo.value
+            },
             data_abertura : Idata.value + "T" + Ihora.value,
-            garcomAbertura : usuario,
-            numero: Inumero.value,
-            status: "ABERTA"
+            garcomAbertura : {
+                codigo: Number(Icodigo.value),
+                senha: Isenha.value
+            },
+            numero: Number(Inumero.value),
         })
 
     });
@@ -95,47 +84,24 @@ async function cadastrar_conta(cliente, usuario) {
     return resposta
 }
 
-async function carregarUser() {
-    try {
-        const resposta_user = await fetch("http://localhost:8080/usuarios/" + Icodigo.value);
-
-        if (resposta_user.ok) {
-            return await resposta_user.json();
-        } else {
-            alert("Erro. Status: " + resposta_user.status);
-        } 
-    
-    } catch (erro) {
-        console.log(erro);
-    }
-}
-
 formulario.addEventListener("submit", async function (evento) {
     evento.preventDefault();
 
     try {
-        const resposta_cliente = await cadastrar_clientes()
+        const resposta_conta = await cadastrar_conta(await resposta_cliente.json());
 
-        if (resposta_cliente.ok) {
-            try {
-                const resposta_conta = await cadastrar_conta(await resposta_cliente.json(), await carregarUser());
-
-                if (resposta_conta.ok) {
-                    alert("Conta cadastrada com sucesso!");
-                    limpar();
-                } else {
-                    console.log(resposta_conta);
-                    alert("Erro. Status: " + resposta_conta.status);
-                }
-
-            } catch (erro) {
-                console.log(erro);
-            }
+        if (resposta_conta.ok) {
+            alert("Conta cadastrada com sucesso!");
+            limpar();
+        } else {
+            const erro = await resposta_conta.json();
+            alert(erro.mensagem);
         }
-    
+
     } catch (erro) {
         console.log(erro);
     }
+
 });
 
 function limpar() {

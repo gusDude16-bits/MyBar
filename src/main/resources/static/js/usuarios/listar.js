@@ -52,4 +52,7 @@ formulario.addEventListener("submit", function (evento) {
     carregarUsuarios();
 });
 
-// nome.addEventListener("input", carregarUsuarios);
+// nome.addEventListener("input", function (evento) {
+// evento.preventDefault();
+// carregarUsuarios(); 
+//});
