@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.guskau.mybar.model.Conta;
@@ -30,15 +31,15 @@ public class ContaController {
 	
 	@GetMapping
 	public ResponseEntity<List<Conta>> encontrarContas(
-			@PathVariable(required = false) Integer numero,
-			@PathVariable(required = false) String cpf,
-			@PathVariable(required = false) String nome,
-			@PathVariable(required = false) StatusConta status) {
+			@RequestParam(required = false) Integer numero,
+			@RequestParam(required = false) String cpf,
+			@RequestParam(required = false) String nome,
+			@RequestParam(required = false) StatusConta status) {
 		return ResponseEntity.status(200).body(contaService.pesquisar(numero, cpf, nome, status));
 	}
 	
 	@GetMapping("/{id}")
-	public ResponseEntity<List<Conta>> encontrarContas(@PathVariable Integer id) {
+	public ResponseEntity<Conta> encontrarContas(@PathVariable Integer id) {
 		return ResponseEntity.status(200).body(contaService.encontrarPorId(id));
 	}
 	

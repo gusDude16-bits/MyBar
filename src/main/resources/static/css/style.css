@@ -116,6 +116,10 @@ th, td {
     border-bottom: 1px solid aliceblue;
 }
 
+td a {
+    display: grid;
+}
+
 tbody tr:hover {
     background-color: rgb(119, 87, 247);
 }

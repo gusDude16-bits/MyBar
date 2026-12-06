@@ -24,11 +24,31 @@ function desenharTabela(usuarios) {
         colTipo.textContent = nomesPefil[usuario.perfil];
 
         const colComandos = document.createElement("td");
+        colComandos.innerHTML = 
+            `<a href="form.html?modo=visualizar&codigo=${usuario.codigo}">Visualizar Usuario</a>
+            <a href="form.html?modo=alterar&codigo=${usuario.codigo}">Alterar Usuario</a>
+            <a href="#" onclick="excluirUsuario(${usuario.codigo})">Excluir Usuario</button>`;
+
 
         linha.append(colCodigo, colNome, colTipo, colComandos);
         corpoTabela.append(linha);
     });
 
+}
+
+async function excluirUsuario(codigo) {
+    if (!confirm("Deseja realmente excluir este usuário?")) return;
+
+    const resposta = await fetch("http://localhost:8080/usuarios/" + codigo, {
+        method: "DELETE"
+    });
+
+    if (resposta.ok) {
+        alert("Operação realizada com sucesso!");
+        carregarUsuarios();
+    } else {
+        alert("Erro ao excluir. Status: " + resposta.status);
+    }
 }
 
 async function carregarUsuarios() {
@@ -51,6 +71,9 @@ formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();
     carregarUsuarios();
 });
+
+carregarUsuarios();
+
 
 // nome.addEventListener("input", function (evento) {
 // evento.preventDefault();

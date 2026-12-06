@@ -34,11 +34,11 @@ if (modo === "alterar") {
 
 async function carregarDados() {
     try {
-        const resposta = await fetch("http://localhost:8080/contas?id=" + id);
+        const resposta = await fetch("http://localhost:8080/contas/" + id);
         
         if (resposta.ok) {
             const dados = await resposta.json();
-            
+
             Icpf.value = dados["cliente_cpf"]["cpf"];
             Inome.value = dados["cliente_cpf"]["nome"];
             Icelular.value = dados["cliente_cpf"]["celular"];
@@ -47,7 +47,7 @@ async function carregarDados() {
             Ihora.value = dados["data_abertura"].slice(11, 16);
             Inumero.value = dados["numero"];
             Icodigo.value = dados["garcomAbertura"]["codigo"];
-            Isenha.value = dados["garcomAbertura"]["senha"];
+            Isenha.value = modo == "visualizar" ? dados["garcomAbertura"]["senha"] : "";
         } else {
             alert("Erro. Status: " + resposta.status);
         }
@@ -57,7 +57,7 @@ async function carregarDados() {
     }
 }
 
-async function cadastrar_conta(cliente) {
+async function cadastrar_conta() {
     const resposta = await fetch("http://localhost:8080/contas", {
         method: "POST",
         headers: {
@@ -76,30 +76,82 @@ async function cadastrar_conta(cliente) {
                 codigo: Number(Icodigo.value),
                 senha: Isenha.value
             },
-            numero: Number(Inumero.value),
+            numero: Number(Inumero.value)
         })
 
     });
 
-    return resposta
+    return resposta;
+}
+
+async function alterar_conta() {
+    const resposta = await fetch("http://localhost:8080/contas", {
+        method: "PUT",
+        headers: {
+            "Accept": "application/json",
+            "Content-type": "application/json"
+        },
+        body: JSON.stringify({
+            id: Number(id),
+            cliente_cpf : {
+                cpf: Icpf.value,
+                nome : Inome.value,
+                celular : Icelular.value,
+                sexo: Isexo.value
+            },
+            data_abertura : Idata.value + "T" + Ihora.value,
+            garcomAbertura : {
+                codigo: Number(Icodigo.value),
+                senha: Isenha.value
+            },
+            numero: Number(Inumero.value)
+        })
+    });
+
+    return resposta;
 }
 
 formulario.addEventListener("submit", async function (evento) {
     evento.preventDefault();
 
-    try {
-        const resposta_conta = await cadastrar_conta(await resposta_cliente.json());
+    if (modo == "alterar") {
+        try {
+            const resposta_conta = await alterar_conta();
 
-        if (resposta_conta.ok) {
-            alert("Conta cadastrada com sucesso!");
-            limpar();
-        } else {
-            const erro = await resposta_conta.json();
-            alert(erro.mensagem);
+            if (resposta_conta.ok) {
+                alert("Conta alterada com sucesso!");
+                limpar();
+            } else {
+                const erro = await resposta_conta.json();
+                alert(erro.mensagem);
+            }
+
+        } catch (erro) {
+            console.log(erro);
+        }
+    
+    } else {
+        try {
+            if (!cpfValido(Icpf.value)) {
+                alert("CPF inválido!");
+                Icpf.focus();
+                return;
+            }
+
+            const resposta_conta = await cadastrar_conta();
+    
+            if (resposta_conta.ok) {
+                alert("Conta cadastrada com sucesso!");
+                limpar();
+            } else {
+                const erro = await resposta_conta.json();
+                alert(erro.mensagem);
+            }
+    
+        } catch (erro) {
+            console.log(erro);
         }
 
-    } catch (erro) {
-        console.log(erro);
     }
 
 });

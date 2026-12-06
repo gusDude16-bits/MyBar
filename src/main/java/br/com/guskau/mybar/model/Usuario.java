@@ -28,6 +28,9 @@ public class Usuario {
 	
 	@Column(name = "senha", length = 100, nullable = false)
 	private String senha;
+	
+	@Column(name = "ativo", nullable = false)
+	private boolean ativo;
 
 	public Integer getCodigo() {
 		return codigo;
@@ -68,7 +71,14 @@ public class Usuario {
 	public void setSenha(String senha) {
 		this.senha = senha;
 	}
-	
+
+	public boolean isAtivo() {
+		return ativo;
+	}
+
+	public void setAtivo(boolean ativo) {
+		this.ativo = ativo;
+	}
 	
 }
 

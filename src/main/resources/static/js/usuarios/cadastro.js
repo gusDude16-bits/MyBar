@@ -5,6 +5,24 @@ const Iperfil = document.querySelector("#perfil");
 const Iemail = document.querySelector("#email");
 const Isenha = document.querySelector("#senha");
 
+// Verificando se é pra editar ou criar um novo usuario
+const param = new URLSearchParams(window.location.search);
+const modo = param.get("modo");
+const codigo = param.get("codigo");
+
+if (modo === "alterar") {
+    carregarDados();
+    Icodigo.readOnly = true;
+} else if (modo === "visualizar") {
+    carregarDados();
+    document.querySelectorAll("input").forEach( function (campo) {
+        campo.readOnly = true;
+    });
+    document.querySelector("select").disabled = true;
+    document.querySelector(".acoes button").hidden = true;
+    document.querySelector(".acoes label").hidden = true;
+}
+
 async function cadastrar() {
     const resposta = await fetch("http://localhost:8080/usuarios", {
         method: "POST",
@@ -51,3 +69,30 @@ formulario.addEventListener("submit", async function (event) {
     }
     
 });
+
+async function carregarDados() {
+    try {
+        const resposta = await fetch("http://localhost:8080/usuarios/" + codigo);
+        
+        if (resposta.ok) {
+            const dados = await resposta.json();
+            
+            if (dados === null) {
+                alert("Usuário não encontrado.");
+                return;
+            }
+
+            Icodigo.value = dados["codigo"];
+            Inome.value = dados["nome"];
+            Iemail.value = dados["email"];
+            Isenha.value = dados["senha"];
+            Iperfil.value = dados["perfil"];
+
+        } else {
+            alert("Erro. Status: " + resposta.status);
+        }
+
+    } catch (erro) {
+        console.log(erro);
+    }
+}

@@ -14,6 +14,12 @@ const nomesAberta = {
 function desenharTabela(contas) {
     corpoTabela.replaceChildren();
 
+    if (contas.length === 0) {
+        corpoTabela.innerHTML = 
+            `<tr><td colspan="6" style="text-align: center;">Nenhuma conta encontrada.</td></tr>`;
+        return;
+    }
+
     contas.forEach(function (conta) {
         const linha = document.createElement("tr");
 
@@ -33,11 +39,18 @@ function desenharTabela(contas) {
         colStatus.textContent = nomesAberta[conta.status];
 
         const colComandos = document.createElement("td");
-        colComandos.innerHTML = `
-            <a href="form.html?modo=alterar&id=${conta.id}">Alterar Conta</a>
-            <a href="form.html?modo=visualizar&id=${conta.id}">Visualizar Conta</a>
-        `;
 
+        const podeAlterar = conta.status === "ABERTA"
+            ? `<a href="form.html?modo=alterar&id=${conta.id}">Alterar Conta</a>
+            <a href="#" onclick="excluirConta(event, ${conta.id})">Excluir Conta</a>
+            <a href="itens.html?id=${conta.id}">Lançar Item</a>
+            <a href="fechamento.html?id=${conta.id}">Fechar Conta</a>`
+            : "";
+
+        colComandos.innerHTML = `
+            <a href="form.html?modo=visualizar&id=${conta.id}">Visualizar Conta</a>
+            ${podeAlterar}
+        `;
 
         linha.append(colCPF, colNome, colCelular, colNumero, colStatus, colComandos);
         corpoTabela.append(linha);
@@ -45,12 +58,33 @@ function desenharTabela(contas) {
 
 }
 
+async function excluirConta(event, id) {
+    event.preventDefault();
+    if (!confirm("Deseja realmente excluir esta conta?")) return;
+
+    try {
+        const resposta = await fetch("http://localhost:8080/contas/" + id, {
+            method: "DELETE"
+        });
+
+        if (resposta.ok) {
+            alert("Conta excluída com sucesso!");
+            carregarContas();
+        } else {
+            const erro = await resposta.json().catch(() => null);
+            alert(erro?.mensagem || erro?.message || "Erro ao excluir conta. Status: " + resposta.status);
+        }
+    } catch (erro) {
+        console.log(erro);
+    }
+}
+
 async function carregarContas() {
     const params = new URLSearchParams();
     
     if (Inumero.value) params.append("numero", Inumero.value );
-    if (Icpf.value) params.append("cpf", Icpf.value);
-    if (Inome.value) params.append("nome", Inome.value);
+    if (Icpf.value.trim()) params.append("cpf", Icpf.value);
+    if (Inome.value.trim()) params.append("nome", Inome.value);
     if (Iaberta.value) params.append("status", Iaberta.value);
 
     try {

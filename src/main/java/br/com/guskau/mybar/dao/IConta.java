@@ -15,7 +15,8 @@ public interface IConta extends JpaRepository<Conta, Integer> {
 			"(:numero IS NULL OR c.numero = :numero) AND " +
 			"(:cpf IS NULL OR c.clienteCpf.cpf LIKE CONCAT('%', :cpf, '%')) AND " +
 			"(:nome IS NULL OR LOWER(c.clienteCpf.nome) LIKE LOWER(CONCAT('%', :nome, '%'))) AND " +
-			"(:status IS NULL OR c.status = :status)"
+			"(:status IS NULL OR c.status = :status) " +
+			"ORDER BY c.clienteCpf.nome"
 	)
 	List <Conta> buscaComFiltros(
 			@Param("numero") Integer numero, 
@@ -25,6 +26,9 @@ public interface IConta extends JpaRepository<Conta, Integer> {
 	);
 	
 	boolean existsByNumeroAndStatus(Integer numero, StatusConta status);
+	
 	boolean existsByClienteCpf_CpfAndStatus(String cpf, StatusConta status);
+
+	boolean existsByGarcomAbertura_Codigo(Integer codigo);
 	
 }

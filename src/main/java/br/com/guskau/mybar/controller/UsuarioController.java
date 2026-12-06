@@ -40,12 +40,12 @@ public class UsuarioController {
 	
 	@PostMapping
 	public ResponseEntity<Usuario> criarUsuario(@RequestBody Usuario usuario) {
-		return ResponseEntity.status(201).body(usuarioService.criarUsuario(usuario));
+		return ResponseEntity.status(201).body(usuarioService.salvarUsuario(usuario));
 	}
 	
 	@PutMapping
 	public ResponseEntity<Usuario> editarUsuario(@RequestBody Usuario usuario) {
-		return ResponseEntity.status(200).body(usuarioService.criarUsuario(usuario));
+		return ResponseEntity.status(200).body(usuarioService.editarUsuario(usuario));
 	}
 	
 	@DeleteMapping("/{codigo}")

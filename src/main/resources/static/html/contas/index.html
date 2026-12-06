@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../css/style.css">
+    <script src="../../js/mascaras.js" defer></script>
     <script src="../../js/contas/listar.js" defer></script>
     <title>Registro de Contas</title>
 </head>
@@ -27,9 +28,9 @@
             <div class="campo">
                 <label for="eh_aberta">Aberta?</label>
                 <select id="eh_aberta" name="eh_aberta">
-                    <option value="" selected disabled>Selecione</option>
-                    <option value="sim">Sim</option>
-                    <option value="nao">Não</option>
+                    <option value="" selected>Não informar</option>
+                    <option value="ABERTA">Sim</option>
+                    <option value="FECHADA">Não</option>
                 </select>
             </div>
             <div class="acoes">
@@ -51,7 +52,7 @@
                     <th>Comandos</th>
                 </tr>
             </thead>
-            <tbody id="tabela-usuarios">
+            <tbody id="tabela-contas">
                 
             </tbody>
         </table>

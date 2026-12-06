@@ -1,6 +1,5 @@
 package br.com.guskau.mybar.service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -13,6 +12,7 @@ import br.com.guskau.mybar.dao.IConta;
 import br.com.guskau.mybar.dao.IUsuario;
 import br.com.guskau.mybar.exception.DadosInvalidosException;
 import br.com.guskau.mybar.exception.JaExisteException;
+import br.com.guskau.mybar.exception.RequisicaoInvalidaException;
 import br.com.guskau.mybar.model.Cliente;
 import br.com.guskau.mybar.model.Conta;
 import br.com.guskau.mybar.model.Usuario;
@@ -35,15 +35,13 @@ public class ContaService {
 		this.dao = dao;
 	}
 	
-	public List<Conta> encontrarPorId(Integer id) {
-		List<Conta> contas = new ArrayList<Conta>();
+	public Conta encontrarPorId(Integer id) {
 		Optional<Conta> temp = dao.findById(id);
 		if (temp.isEmpty()) {
-			return contas;
+			throw new DadosInvalidosException("Conta não encontrada.");
 		}
 		
-		contas.add(temp.get());
-		return contas;
+		return temp.get();
 	}
 	
 	public List<Conta> pesquisar(Integer numero, String cpf, String nome, StatusConta status) {
@@ -55,7 +53,7 @@ public class ContaService {
 	@Transactional
 	public Conta salvarConta(Conta nova) {
 		if (nova.getGarcomAbertura() == null || nova.getCliente_cpf() == null || nova.getNumero() == null) {
-			throw new DadosInvalidosException("Dados inválidos.");
+			throw new RequisicaoInvalidaException("Requisição Inválida ao servidor.");
 		}
 		
 		Integer codigoGarcom = nova.getGarcomAbertura().getCodigo();
@@ -63,7 +61,7 @@ public class ContaService {
 		Optional<Usuario> optionalGarcom = userDao.findById(codigoGarcom);
 		
 		if (optionalGarcom.isEmpty()) {
-			throw new DadosInvalidosException("Senha e ou código de usuário inválidos.");
+			throw new DadosInvalidosException("Senha e/ou código de usuário inválidos.");
 		}
 		
 		Usuario garcom = optionalGarcom.get();
@@ -72,7 +70,7 @@ public class ContaService {
 		String senhaReal = garcom.getSenha();
 		
 		if (!senhaReal.equals(senhaInserida)) {
-			throw new DadosInvalidosException("Senha e ou código de usuário inválidos.");
+			throw new DadosInvalidosException("Senha e/ou código de usuário inválidos.");
 		}
 		
 		if (!garcom.getPerfil().equals(PerfilUsuario.GARCOM) && !garcom.getPerfil().equals(PerfilUsuario.ADMINISTRADOR)) {
@@ -93,17 +91,64 @@ public class ContaService {
 		nova.setGarcomAbertura(garcom);	
 		nova.setStatus(StatusConta.ABERTA);
 		
-		Conta novaConta = dao.save(nova);
-		return novaConta;		
+		return dao.save(nova);
 	}
 	
-	public Conta editarConta(Conta nova) {
-		Conta contaEditada = dao.save(nova);
-		return contaEditada;
+	@Transactional
+	public Conta editarConta(Conta editada) {
+		if (editada.getId() == null || editada.getGarcomAbertura() == null || editada.getNumero() == null || editada.getCliente_cpf() == null) {
+			throw new RequisicaoInvalidaException("Requisição Inválida ao servidor");
+		}
+		
+		Conta contaEditada = encontrarPorId(editada.getId());
+		
+		if (contaEditada.getStatus().equals(StatusConta.FECHADA)) {
+		    throw new DadosInvalidosException("Não é possível alterar uma conta que já foi fechada.");
+		}
+		
+		Integer codigoGarcom = editada.getGarcomAbertura().getCodigo();
+		Optional<Usuario> optionalGarcom = userDao.findById(codigoGarcom);
+		
+		if (optionalGarcom.isEmpty()) {
+			throw new DadosInvalidosException("Senha e/ou código de usuário inválidos");
+		}
+		
+		Usuario garcom = optionalGarcom.get();
+		if (!garcom.getPerfil().equals(PerfilUsuario.GARCOM) && !garcom.getPerfil().equals(PerfilUsuario.ADMINISTRADOR)) {
+			throw new DadosInvalidosException("Usuário informado não é garçom e/ou Administrador.");
+		}
+		
+		String senhaInserida = editada.getGarcomAbertura().getSenha();
+		
+		if (!garcom.getSenha().equals(senhaInserida)) {
+			throw new DadosInvalidosException("Senha e/ou código de usuário inválidos");
+		}
+		
+		if (!contaEditada.getNumero().equals(editada.getNumero())) {
+			if (dao.existsByNumeroAndStatus(editada.getNumero(), StatusConta.ABERTA)) {
+				throw new JaExisteException("Número de conta já utilizado em outra conta aberta.");
+			}
+		}
+		
+		Cliente clienteAtualizado = clienteDao.save(editada.getCliente_cpf());
+		
+		contaEditada.setCliente_cpf(clienteAtualizado);
+		contaEditada.setGarcomAbertura(garcom);
+		contaEditada.setData_abertura(editada.getData_abertura());
+		contaEditada.setNumero(editada.getNumero());
+		
+		return dao.save(contaEditada);
 	}
 	
+	@Transactional
 	public boolean deletarConta(Integer id) {
-		dao.deleteById(id);
+		Conta conta_deletada = encontrarPorId(id);
+		
+		if (conta_deletada.getStatus().equals(StatusConta.FECHADA)) {
+			throw new DadosInvalidosException("Não é possível excluir uma conta fechada.");
+		}
+		
+		dao.delete(conta_deletada);
 		return true;
 	}
 }
