@@ -133,8 +133,10 @@ formItem.addEventListener("submit", async function (evento) {
             alert("Item do cardápio salvo com sucesso!");
             window.location.href = "index.html";
         } else {
-            const erro = await resposta.json();
-            alert(erro.mensagem || "Erro ao salvar os dados.");
+            const erro = await resposta.json().catch(function () {
+                return null;
+            });
+            alert(erro?.mensagem || "Erro ao salvar os dados.");
         }
     } catch (erro) {
         console.error(erro);

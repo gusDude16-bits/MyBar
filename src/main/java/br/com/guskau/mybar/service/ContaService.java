@@ -31,6 +31,9 @@ public class ContaService {
 	
 	@Autowired
 	public ICliente clienteDao;
+
+	@Autowired
+	private ConfiguracaoService config;
 	
 	public ContaService(IConta dao) {
 		this.dao = dao;
@@ -53,6 +56,8 @@ public class ContaService {
 	
 	@Transactional
 	public Conta salvarConta(Conta nova) {
+		config.exigirModoAtendimento();
+
 		if (nova.getGarcomAbertura() == null || nova.getCliente_cpf() == null || nova.getNumero() == null) {
 			throw new RequisicaoInvalidaException("Requisição Inválida ao servidor.");
 		}
@@ -61,7 +66,7 @@ public class ContaService {
 		
 		Optional<Usuario> optionalGarcom = userDao.findById(codigoGarcom);
 		
-		if (optionalGarcom.isEmpty()) {
+		if (optionalGarcom.isEmpty() || Boolean.FALSE.equals(optionalGarcom.get().isAtivo())) {
 			throw new DadosInvalidosException("Senha e/ou código de usuário inválidos.");
 		}
 		
@@ -97,6 +102,8 @@ public class ContaService {
 	
 	@Transactional
 	public Conta editarConta(Conta editada) {
+		config.exigirModoAtendimento();
+
 		if (editada.getId() == null || editada.getGarcomAbertura() == null || editada.getNumero() == null || editada.getCliente_cpf() == null) {
 			throw new RequisicaoInvalidaException("Requisição Inválida ao servidor");
 		}
@@ -110,7 +117,7 @@ public class ContaService {
 		Integer codigoGarcom = editada.getGarcomAbertura().getCodigo();
 		Optional<Usuario> optionalGarcom = userDao.findById(codigoGarcom);
 		
-		if (optionalGarcom.isEmpty()) {
+		if (optionalGarcom.isEmpty() || Boolean.FALSE.equals(optionalGarcom.get().isAtivo())) {
 			throw new DadosInvalidosException("Senha e/ou código de usuário inválidos");
 		}
 		
@@ -144,6 +151,8 @@ public class ContaService {
 	
 	@Transactional
 	public boolean deletarConta(Integer id) {
+		config.exigirModoAtendimento();
+
 		Conta conta_deletada = encontrarPorId(id);
 		
 		if (conta_deletada.getStatus().equals(StatusConta.FECHADA)) {

@@ -11,7 +11,6 @@ import br.com.guskau.mybar.dao.IUsuario;
 import br.com.guskau.mybar.exception.DadosInvalidosException;
 import br.com.guskau.mybar.exception.JaExisteException;
 import br.com.guskau.mybar.exception.NaoEncontradoException;
-import br.com.guskau.mybar.exception.RequisicaoInvalidaException;
 import br.com.guskau.mybar.model.Usuario;
 
 @Service
@@ -22,6 +21,9 @@ public class UsuarioService {
 	
 	@Autowired
 	private IConta contaDao;
+	
+	@Autowired
+	private ConfiguracaoService config;
 	
 	private void validarSenhaForte(String senha) {
 		if (senha == null || senha.length() < 4) {
@@ -61,6 +63,7 @@ public class UsuarioService {
 	}
 	
 	public Usuario salvarUsuario(Usuario user) {
+		config.exigirModoGestao();
 		if (dao.existsById(user.getCodigo())) {
 			throw new JaExisteException("Já existe um usuário cadastrado com o código informado.");
 		}
@@ -72,6 +75,7 @@ public class UsuarioService {
 	}
 	
 	public Usuario editarUsuario(Usuario user) {
+		config.exigirModoGestao();
 		Usuario existente = encontrarPorCodigo(user.getCodigo());
 		validarSenhaForte(user.getSenha());
 		
@@ -85,6 +89,7 @@ public class UsuarioService {
 	}
 	
 	public boolean deletarUsuario(Integer codigo) {
+		config.exigirModoGestao();
 		Usuario user = encontrarPorCodigo(codigo);
 		boolean possuiVinculo = contaDao.existsByGarcomAbertura_Codigo(codigo);
 		

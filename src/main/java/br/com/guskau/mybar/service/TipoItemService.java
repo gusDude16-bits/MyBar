@@ -17,12 +17,14 @@ import java.util.List;
 @Service
 public class TipoItemService {
 
-    private final ITipoItem tipoItemRepository;
-    private final IItemCardapio itemCardapioRepository;
+    private ITipoItem tipoItemRepository;
+    private IItemCardapio itemCardapioRepository;
+    private ConfiguracaoService config;
 
-    public TipoItemService(ITipoItem tipoItemRepository, IItemCardapio itemCardapioRepository) {
+    public TipoItemService(ITipoItem tipoItemRepository, IItemCardapio itemCardapioRepository, ConfiguracaoService config) {
         this.tipoItemRepository = tipoItemRepository;
         this.itemCardapioRepository = itemCardapioRepository;
+        this.config = config;
     }
 
 
@@ -46,11 +48,12 @@ public class TipoItemService {
 
     @Transactional 
     public TipoItem incluir(TipoItem tipoItem) {
-        //Verificações
-        validarDados(tipoItem);
+    	config.exigirModoGestao();
+    	validarDados(tipoItem);
         if (tipoItemRepository.findById(tipoItem.getCodigo()).isPresent()) {
-            throw new JaExisteException("Já existe Item com este código"); // Mude aqui
+            throw new JaExisteException("Já existe Item com este código");
         }
+        
         //Usuário não digita isso em tela, então apenas setar a variavel como true serve para evitar erro no sistema
         if (tipoItem.getAtivo() == null) {
             tipoItem.setAtivo(Boolean.TRUE);
@@ -62,6 +65,7 @@ public class TipoItemService {
 
     @Transactional
     public TipoItem alterar(Integer codigo, TipoItem dadosAtualizados) {
+    	config.exigirModoGestao();
         TipoItem existente = buscarPorCodigo(codigo);
 
         if (dadosAtualizados != null) {
@@ -97,6 +101,7 @@ public class TipoItemService {
 
     @Transactional
     public void excluir(Integer codigo) {
+    	config.exigirModoGestao();
         TipoItem tipoItem = buscarPorCodigo(codigo);
 
         if (possuiItemCardapioVinculado(codigo)) {

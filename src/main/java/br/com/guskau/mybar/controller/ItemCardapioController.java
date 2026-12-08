@@ -33,8 +33,15 @@ public class ItemCardapioController {
     public ResponseEntity<List<ItemCardapio>> listarItensCardapio(
             @RequestParam(required = false) Integer codigo,
             @RequestParam(required = false) String descricao,
-            @RequestParam(required = false) TipoItem tipoItem) {
-        return ResponseEntity.status(200).body(itemCardapioService.pesquisar(codigo, descricao, tipoItem));
+            @RequestParam(required = false) Integer tipoItem
+    ) {
+    		
+    		TipoItem filtroItem = null;
+    		if (tipoItem != null) {
+    			filtroItem = new TipoItem();
+    			filtroItem.setCodigo(tipoItem);
+    		}
+        return ResponseEntity.status(200).body(itemCardapioService.pesquisar(codigo, descricao, filtroItem));
     }
 
     @GetMapping("/{codigo}")

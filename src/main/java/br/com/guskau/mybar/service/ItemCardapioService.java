@@ -17,12 +17,14 @@ import br.com.guskau.mybar.model.TipoItem;
 @Service
 public class ItemCardapioService {
 
-    private final IItemCardapio itemCardapioRepository;
-    private final ITipoItem tipoItemRepository;
+    private IItemCardapio itemCardapioRepository;
+    private ITipoItem tipoItemRepository;
+    private ConfiguracaoService config;
 
-    public ItemCardapioService(IItemCardapio itemCardapioRepository, ITipoItem tipoItemRepository) {
+    public ItemCardapioService(IItemCardapio itemCardapioRepository, ITipoItem tipoItemRepository, ConfiguracaoService config) {
         this.itemCardapioRepository = itemCardapioRepository;
         this.tipoItemRepository = tipoItemRepository;
+        this.config = config;
     }
 
     public List<ItemCardapio> pesquisar(Integer codigo, String descricao, TipoItem tipoItem) {
@@ -70,6 +72,7 @@ public class ItemCardapioService {
 
     @Transactional
     public ItemCardapio incluir(ItemCardapio itemCardapio) {
+    	config.exigirModoGestao();
         validarDados(itemCardapio);
 
         if (itemCardapioRepository.findById(itemCardapio.getCodigo()).isPresent()) {
@@ -90,6 +93,7 @@ public class ItemCardapioService {
 
     @Transactional
     public ItemCardapio alterar(Integer codigo, ItemCardapio dadosAtualizados) {
+    	config.exigirModoGestao();
         ItemCardapio existente = buscarPorCodigo(codigo);
 
         if (dadosAtualizados != null) {
@@ -117,6 +121,7 @@ public class ItemCardapioService {
 
     @Transactional
     public void excluir(Integer codigo) {
+    	config.exigirModoGestao();
         ItemCardapio itemCardapio = buscarPorCodigo(codigo);
 
         if (possuiContaVinculada(codigo)) {

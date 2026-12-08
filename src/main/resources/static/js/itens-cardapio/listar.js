@@ -50,9 +50,17 @@ function desenharTabela(itens) {
 
         const colComandos = document.createElement("td");
         colComandos.innerHTML = `
-            <a href="form.html?modo=visualizar&codigo=${item.codigo}">Visualizar</a>
-            <a href="form.html?modo=alterar&codigo=${item.codigo}">Alterar</a>
-            <a href="javascript:void(0)" onclick="excluir(${item.codigo})">Excluir</a>
+            <div class="d-flex flex-wrap gap-6 theme-warning">
+            <a href="form.html?modo=visualizar&codigo=${item.codigo}" title="Visualizar">
+                <img src="../../img/view.png" width="32">
+            </a>
+            <a href="form.html?modo=alterar&codigo=${item.codigo}" title="Editar">
+                <img src="../../img/edit.png" width="32">
+            </a>
+            <a href="javascript:void(0)" onclick="excluir(${item.codigo})" title="Excluir">
+                <img src="../../img/remove.png" width="32">
+            </a>
+            </div>
         `;
 
         linha.append(colCodigo, colDescricao, colTipo, colValor, colGorjeta, colComandos);
@@ -84,7 +92,10 @@ async function carregarItens() {
             const itens = await resposta.json();
             desenharTabela(itens);
         } else {
-            alert("Erro ao carregar a lista. Status: " + resposta.status);
+            const erro = await resposta.json.catch(function () {
+                return null;
+            });
+            alert(erro?.mensagem || "Erro ao carregar a lista. Status: " + resposta.status);
         }
     } catch (erro) {
         console.error(erro);
@@ -103,8 +114,10 @@ async function excluir(codigo) {
             alert("Item do cardápio excluído com sucesso!");
             carregarItens();
         } else {
-            const erro = await resposta.json();
-            alert(erro.mensagem || "Erro ao excluir.");
+            const erro = await resposta.json().catch(function () {
+                return null;
+            });
+            alert(erro?.mensagem || "Erro ao excluir.");
         }
     } catch (erro) {
         console.error(erro);

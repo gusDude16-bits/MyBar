@@ -1,7 +1,3 @@
-/*
-    Isso aqui é só pra não ter que ficar declarando e alterando o header em TODA PÁGINA
-*/
-
 class AppHeader extends HTMLElement {
     connectedCallback() {
         const caminho = window.location.pathname;
@@ -17,10 +13,11 @@ class AppHeader extends HTMLElement {
         this.innerHTML = `
             <div class="container">
                 <header class="d-flex flex-wrap align-items-center justify-content-center md:justify-content-between py-3 mb-4 border-bottom">
-                    <div class="md:col-3 mb-2 md:mb-0">
+                    <div class="md:col-3 mb-2 md:mb-0 d-flex align-items-center gap-6">
                         <a href="../contas/index.html" class="d-inline-flex theme-inverse text-decoration-none">
                             <img src="../../img/MyBar_Logo.png" height="40" alt="MyBar Logo">
                         </a>
+                        <span id="header-badge-modo" class="badge bg-secondary">...</span>
                     </div>
                     <ul class="nav col-12 md:col-auto mb-2 justify-content-center md:mb-0">
                         <li>
@@ -51,6 +48,32 @@ class AppHeader extends HTMLElement {
                 </header>
             </div>
         `;
+
+        this.carregarModoSistema();
+    }
+
+    async carregarModoSistema() {
+        const badge = this.querySelector('#header-badge-modo');
+        if (!badge) {
+            return;
+        }
+
+        try {
+            const resposta = await fetch('http://localhost:8080/configuracoes');
+            if (resposta.ok) {
+                const config = await resposta.json();
+                if (config.modoOperacao === 'ATENDIMENTO') {
+                    badge.textContent = 'Atendimento';
+                    badge.className = 'badge bg-success';
+                } else {
+                    badge.textContent = 'Gestão';
+                    badge.className = 'badge bg-warning text-dark';
+                }
+            }
+        } catch (erro) {
+            badge.textContent = 'Offline';
+            badge.className = 'badge bg-danger';
+        }
     }
 }
 
