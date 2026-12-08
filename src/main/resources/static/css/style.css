@@ -186,3 +186,15 @@ tbody tr:hover {
     white-space: nowrap;
     margin-right: 10px;
 }
+
+/* --- Estilos da Tabela de Tipos de Itens --- */
+.tabela_tipos th:nth-child(1) { width: 10%; } /* Código */
+.tabela_tipos th:nth-child(2) { width: 45%; } /* Descrição */
+.tabela_tipos th:nth-child(3) { width: 10%; } /* Cozinha? */
+.tabela_tipos th:nth-child(4) { width: 10%; } /* Gorjeta */
+.tabela_tipos th:nth-child(5) { width: 25%; } /* Comandos */
+
+.tabela_tipos td a {
+    white-space: nowrap;
+    margin-right: 10px;
+}

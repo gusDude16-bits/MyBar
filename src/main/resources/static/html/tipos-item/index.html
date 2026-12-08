@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../css/style.css">
+    <script src="../../js/tipos-item/listar.js" defer></script>
+    <title>Gestão de Tipos de Itens</title>
+</head>
+<body>
+    <section class="painel">
+        <h1>Tela de Gestão de Tipos de Itens</h1>
+        <h2>Pesquisa por Tipo</h2>
+        <form id="form-pesquisa">
+            <div class="campo">
+                <label for="descricao">Descrição</label>
+                <input id="descricao" name="descricao" type="text" placeholder="Bebida (texto com até 255 caracteres)" maxlength="255">
+            </div>
+            <div class="acoes">
+                <button type="submit">Pesquisar</button>
+                <a href="form.html">Novo Tipo</a>  
+            </div>
+        </form>
+    </section>
+
+    <section class="tabela">
+        <h2>Tabela de Tipos</h2>
+        <table class="tabela_tipos">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Descrição</th>
+                    <th>Cozinha?</th>
+                    <th>Gorjeta</th>
+                    <th>Comandos</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-tabela">
+                <!-- Preenchido pelo JavaScript -->
+            </tbody>
+        </table>
+    </section>
+</body>
+</html>
