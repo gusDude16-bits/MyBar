@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 import org.springframework.stereotype.Service;
 import br.com.guskau.mybar.exception.DadosInvalidosException;
 import br.com.guskau.mybar.exception.JaExisteException;
-import br.com.guskau.mybar.exception.RecursoNaoEncontradoException;
+import br.com.guskau.mybar.exception.NaoEncontradoException;
 
 import java.util.List;
 
@@ -36,7 +36,7 @@ public class TipoItemService {
         }
 
         return tipoItemRepository.findById(codigo)
-                .orElseThrow(() -> new RecursoNaoEncontradoException(
+                .orElseThrow(() -> new NaoEncontradoException(
                         "Tipo de item não encontrado para o código: " + codigo
                 ));
     }

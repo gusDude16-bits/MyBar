@@ -48,8 +48,10 @@ function desenharTabela(contas) {
             : "";
 
         colComandos.innerHTML = `
+            <div class="d-flex flex-wrap gap-4 theme-warning">
             <a href="form.html?modo=visualizar&id=${conta.id}">Visualizar Conta</a>
             ${podeAlterar}
+            </div>
         `;
 
         linha.append(colCPF, colNome, colCelular, colNumero, colStatus, colComandos);

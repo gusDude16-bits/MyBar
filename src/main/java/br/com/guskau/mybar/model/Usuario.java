@@ -1,5 +1,7 @@
 package br.com.guskau.mybar.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import br.com.guskau.mybar.model.enums.PerfilUsuario;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -26,6 +28,7 @@ public class Usuario {
 	@Column(name = "email", length = 255, nullable = false)
 	private String email;
 	
+	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 	@Column(name = "senha", length = 100, nullable = false)
 	private String senha;
 	

@@ -10,6 +10,7 @@ import br.com.guskau.mybar.dao.IConta;
 import br.com.guskau.mybar.dao.IUsuario;
 import br.com.guskau.mybar.exception.DadosInvalidosException;
 import br.com.guskau.mybar.exception.JaExisteException;
+import br.com.guskau.mybar.exception.NaoEncontradoException;
 import br.com.guskau.mybar.exception.RequisicaoInvalidaException;
 import br.com.guskau.mybar.model.Usuario;
 
@@ -52,7 +53,7 @@ public class UsuarioService {
 	public Usuario encontrarPorCodigo(Integer codigo) {
 		Optional<Usuario> user = dao.findById(codigo);
 		if (user.isEmpty()) {
-			throw new RequisicaoInvalidaException("Usuário não encontrado.");
+			throw new NaoEncontradoException("Usuário não encontrado.");
 		}
 		
 		Usuario userEncontrado = user.get();

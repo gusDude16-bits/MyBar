@@ -25,9 +25,11 @@ function desenharTabela(usuarios) {
 
         const colComandos = document.createElement("td");
         colComandos.innerHTML = 
-            `<a href="form.html?modo=visualizar&codigo=${usuario.codigo}">Visualizar Usuario</a>
-            <a href="form.html?modo=alterar&codigo=${usuario.codigo}">Alterar Usuario</a>
-            <a href="#" onclick="excluirUsuario(${usuario.codigo})">Excluir Usuario</button>`;
+            `<div class="d-flex flex-wrap gap-4 theme-warning">
+                <a href="form.html?modo=visualizar&codigo=${usuario.codigo}">Visualizar Usuario</a>
+                <a href="form.html?modo=alterar&codigo=${usuario.codigo}">Alterar Usuario</a>
+                <a href="#" onclick="excluirUsuario(${usuario.codigo})">Excluir Usuario</button>
+            </div>`;
 
 
         linha.append(colCodigo, colNome, colTipo, colComandos);

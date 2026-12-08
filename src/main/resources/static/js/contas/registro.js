@@ -47,7 +47,7 @@ async function carregarDados() {
             Ihora.value = dados["data_abertura"].slice(11, 16);
             Inumero.value = dados["numero"];
             Icodigo.value = dados["garcomAbertura"]["codigo"];
-            Isenha.value = modo == "visualizar" ? dados["garcomAbertura"]["senha"] : "";
+            Isenha.value = "";
         } else {
             alert("Erro. Status: " + resposta.status);
         }

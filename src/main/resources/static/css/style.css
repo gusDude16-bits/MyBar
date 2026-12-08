@@ -1,200 +1,30 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.card {
+    background-color: var(--bs-red-800);
+    border-color: rgba(255, 255, 255, 0.15);
+    overflow: hidden;
 }
 
-body {
-    background-color: rgb(28, 0, 38);
-    color: aliceblue;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin-top: 40px;
+.card .form-control {
+    background-color: var(--bs-red-900);
+    border-color: rgba(255, 255, 255, 0.2);
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 20px;
+.table > :not(caption) > * > * {
+    background-color: transparent !important;
+    border-bottom-color: rgba(255, 255, 255, 0.15);
 }
 
-.painel {
-    background-color: rgb(103, 0, 126);
-    width: 100%;
-    max-width: 500px;
-    margin: 0 auto 20px;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 20px;
-    overflow-x: auto;
+.table-hover > tbody > tr:hover > * {
+    background-color: rgba(0, 0, 0, 0.25) !important;
 }
 
-h2 {
-    font-size: 1.1rem;
-    margin-bottom: 20px;
-    text-align: center;
+.table th:nth-child(2),
+.table td:nth-child(2) {
+    min-width: 240px;
 }
 
-.campo {
-    display: grid;
-    grid-template-columns: 1fr 2.25fr;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-    text-align: right;
-}
-
-input, select {
-    height: 32px;
-    padding: 0 10px;
-    border: 1px solid transparent;
-    border-radius: 6px;
-    font: inherit;
-    color: rgb(48, 35, 27);
-}
-
-input:focus, select:focus {
-    outline: 2px solid rgb(164, 142, 255);
-}
-
-.acoes {
+#tabela-contas td:last-child, #tabela-usuarios td:last-child {
     display: flex;
-    align-items: center;
-    gap: 30px;
-    margin-top: 30px;
-    justify-content: center;
-}
-
-button {
-    height: 34px;
-    padding: 0 20px;
-    border: none;
-    background-color: rgb(214, 138, 76);
-    color: white;
-    font: inherit;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color:  rgb(255, 172, 104);
-}
-
-a {
-    color: rgb(237, 149, 105);
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-table {
-    border-collapse: collapse;
-    width: 100%;
-    font-size: 0.85rem;
-    table-layout: fixed;
-}
-
-th:nth-child(1) {
-    width: 15%;
-}
-
-th:nth-child(2) {
-    width: 40%;
-    white-space: nowrap;
-}
-
-th:nth-child(3) {
-    width: 25%;
-}
-
-th:nth-child(4) {
-    width: 20%;
-}
-
-th, td {
-    padding: 5px 20px;
-    text-align: left;
-    border-bottom: 1px solid aliceblue;
-}
-
-td a {
-    display: grid;
-}
-
-tbody tr:hover {
-    background-color: rgb(119, 87, 247);
-}
-
-.tabela {
-    background-color: rgb(103, 0, 126);
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto 20px;
-    padding: 20px;
-    border-radius: 8px;
-    overflow-x: auto;
-}
-
-.botao-voltar {
-    width: 50px;
-    height: auto;
-    margin-left: 40px;
-}
-
-.pesquisa-simples .campo {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 20px;
-}
-
-.registro-user .campo {
-    grid-template-columns: 1fr 5fr;
-}
-
-.tabela_contas .painel {
-    width: 1000px;
-}
-
-.tabela_contas th, .tabela_contas td {
-    padding: 5px 10px;
-}
-
-.tabela_contas th:nth-child(1) {
-    width: 16%; 
-}
-
-.tabela_contas th:nth-child(2) { 
-    width: 26%; 
-}
-
-.tabela_contas th:nth-child(3) { 
-    width: 14%; 
-}
-
-.tabela_contas th:nth-child(4) { 
-    width: 9%; 
-}
-
-.tabela_contas th:nth-child(5) { 
-    width: 9%; 
-}
-
-.tabela_contas th:nth-child(6) { 
-    width: 26%; 
-}
-
-.tabela_contas td a {
-    white-space: nowrap;
-    margin-right: 10px;
-}
-
-/* --- Estilos da Tabela de Tipos de Itens --- */
-.tabela_tipos th:nth-child(1) { width: 10%; } /* Código */
-.tabela_tipos th:nth-child(2) { width: 45%; } /* Descrição */
-.tabela_tipos th:nth-child(3) { width: 10%; } /* Cozinha? */
-.tabela_tipos th:nth-child(4) { width: 10%; } /* Gorjeta */
-.tabela_tipos th:nth-child(5) { width: 25%; } /* Comandos */
-
-.tabela_tipos td a {
-    white-space: nowrap;
-    margin-right: 10px;
+    flex-wrap: wrap;
+    gap: 14px;
 }

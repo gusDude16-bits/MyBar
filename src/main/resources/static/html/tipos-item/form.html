@@ -1,43 +1,50 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Tipo de Item</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="../../css/style.css">
     <script src="../../js/tipos-item/form.js" defer></script>
-    <title>Cadastro de Tipo de Item</title>
+    <script src="../../js/header.js" defer></script>
 </head>
-<body>
-    <section class="painel">
-        <h1 id="titulo-tela">Novo Tipo de Item</h1>
-        <form id="form-tipo">
-            <div class="campo">
-                <label for="codigo">Código</label>
-                <input type="number" id="codigo" placeholder="Código (1 a 9999)" required min="1" max="9999">
+<body class="bg-subtle-danger">
+    <main class="container py-7">
+        <app-header></app-header>
+
+        <section class="card mb-7 overflow-hidden" style="background-color: var(--bs-red-800);">
+            <div class="card-body">
+                <h5 class="mb-4" id="titulo-tela">Novo Tipo de Item</h5>
+                <form class="row g-5" id="form-tipo">
+                    <div class="col-12 md:col-3">
+                        <label class="form-label" for="codigo">Código</label>
+                        <input class="form-control" type="number" id="codigo" placeholder="Código (1 a 9999)" required min="1" max="9999">
+                    </div>
+                    <div class="col-12 md:col-5">
+                        <label class="form-label" for="descricao">Descrição</label>
+                        <input class="form-control" type="text" id="descricao" placeholder="Ex: Bebida, Comida..." required maxlength="255">
+                    </div>
+                    <div class="col-12 md:col-2">
+                        <label class="form-label" for="gorjeta">Gorjeta (%)</label>
+                        <input class="form-control" type="number" id="gorjeta" placeholder="Ex: 10.50" required step="0.01" min="0" max="100">
+                    </div>
+                    <div class="col-12 md:col-2">
+                        <label class="form-label" for="cozinha">Cozinha?</label>
+                        <select class="form-control" id="cozinha" required>
+                            <option value="" selected disabled>Selecione</option>
+                            <option value="true">Sim</option>
+                            <option value="false">Não</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 d-flex gap-5 mt-4">
+                        <button type="submit" id="btn-salvar" class="btn-solid theme-warning">Salvar</button>
+                        <a href="index.html" class="btn-outline theme-warning">Voltar</a>
+                    </div>
+                </form>
             </div>
-            <div class="campo">
-                <label for="descricao">Descrição</label>
-                <input type="text" id="descricao" placeholder="Ex: Bebida, Comida..." required maxlength="255">
-            </div>
-            <div class="campo">
-                <label for="gorjeta">Gorjeta (%)</label>
-                <input type="number" id="gorjeta" placeholder="Ex: 10.50" required step="0.01" min="0" max="100">
-            </div>
-            <div class="campo">
-                <label for="cozinha">Cozinha?</label>
-                <select id="cozinha" required>
-                    <option value="" selected disabled>Selecione</option>
-                    <option value="true">Sim</option>
-                    <option value="false">Não</option>
-                </select>
-            </div>
-            <div class="acoes">
-                <button type="submit" id="btn-salvar">Salvar</button>
-                <div>
-                    <a href="index.html">Voltar</a>
-                </div>
-            </div>
-        </form>
-    </section>
+        </section>
+    </main>
 </body>
 </html>

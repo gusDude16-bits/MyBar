@@ -1,61 +1,69 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Contas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="../../css/style.css">
+    <script src="../../js/header.js" defer></script>
     <script src="../../js/mascaras.js" defer></script>
     <script src="../../js/contas/listar.js" defer></script>
-    <title>Registro de Contas</title>
 </head>
-<body>
-    <section class="painel">
-        <h1>Tela de Registro de Contas</h1>
-        <h2>Pesquisar por Contas</h2>
-        <form>
-            <div class="campo">
-                <label for="numero">Número da Conta</label>
-                <input id="numero" name="numero" type="number" maxlength="4" placeholder="Número da Conta" max="9999">
+<body class="bg-subtle-danger">
+    <main class="container py-7">
+        <app-header></app-header>
+        <section class="card mb-7" style="background-color: var(--bs-red-800);">
+            <div class="card-body">
+                <h5>Pesquisar contas</h5>
+                <form class="row g-5">
+                    <div class="col-12 md:col-3">
+                        <label class="form-label" for="numero">Número da conta</label>
+                        <input class="form-control" id="numero" name="numero" type="number" max="9999">
+                    </div>
+                    <div class="col-12 md:col-3">
+                        <label class="form-label" for="cpf">CPF</label>
+                        <input class="form-control" id="cpf" name="cpf" type="text">
+                    </div>
+                    <div class="col-12 md:col-3">
+                        <label class="form-label" for="nome">Nome</label>
+                        <input class="form-control" id="nome" name="nome" type="text" maxlength="255">
+                    </div>
+                    <div class="col-12 md:col-3">
+                        <label class="form-label" for="eh_aberta">Aberta?</label>
+                        <select class="form-control" id="eh_aberta" name="eh_aberta">
+                            <option value="" selected>Não informar</option>
+                            <option value="ABERTA">Sim</option>
+                            <option value="FECHADA">Não</option>
+                        </select>
+                    </div>
+                    <div class="col-12 d-flex gap-5">
+                        <button type="submit" class="btn-solid theme-warning">Pesquisar</button>
+                        <a href="form.html" class="btn-outline theme-warning">Nova conta</a>
+                    </div>
+                </form>
             </div>
-            <div class="campo">
-                <label for="cpf">CPF</label>
-                <input id="cpf" name="cpf" type="text" placeholder="CPF">
-            </div>
-            <div class="campo">
-                <label for="nome">Nome</label>
-                <input id="nome" name="nome" type="text" maxlength="255" placeholder="Nome">
-            </div>
-            <div class="campo">
-                <label for="eh_aberta">Aberta?</label>
-                <select id="eh_aberta" name="eh_aberta">
-                    <option value="" selected>Não informar</option>
-                    <option value="ABERTA">Sim</option>
-                    <option value="FECHADA">Não</option>
-                </select>
-            </div>
-            <div class="acoes">
-                <button type="submit">Pesquisar</button>
-                <a href="form.html">Nova Conta</a>  
-            </div>
-        </form>
-    </section>
+        </section>
 
-    <section class="tabela">
-        <table class="tabela_contas">
-            <thead>
-                <tr>
-                    <th>CPF</th>
-                    <th>Nome</th>
-                    <th>Celular</th>
-                    <th>Número</th>
-                    <th>Aberta?</th>
-                    <th>Comandos</th>
-                </tr>
-            </thead>
-            <tbody id="tabela-contas">
-                
-            </tbody>
-        </table>
-    </section>
+        <section class="card" style="background-color: var(--bs-red-800);">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>CPF</th>
+                                <th>Nome</th>
+                                <th>Celular</th>
+                                <th>Número</th>
+                                <th>Aberta?</th>
+                                <th>Comandos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-contas"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
 </body>
 </html>

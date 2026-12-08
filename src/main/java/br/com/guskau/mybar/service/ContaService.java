@@ -12,6 +12,7 @@ import br.com.guskau.mybar.dao.IConta;
 import br.com.guskau.mybar.dao.IUsuario;
 import br.com.guskau.mybar.exception.DadosInvalidosException;
 import br.com.guskau.mybar.exception.JaExisteException;
+import br.com.guskau.mybar.exception.NaoEncontradoException;
 import br.com.guskau.mybar.exception.RequisicaoInvalidaException;
 import br.com.guskau.mybar.model.Cliente;
 import br.com.guskau.mybar.model.Conta;
@@ -38,7 +39,7 @@ public class ContaService {
 	public Conta encontrarPorId(Integer id) {
 		Optional<Conta> temp = dao.findById(id);
 		if (temp.isEmpty()) {
-			throw new DadosInvalidosException("Conta não encontrada.");
+			throw new NaoEncontradoException("Conta não encontrada.");
 		}
 		
 		return temp.get();
@@ -130,6 +131,7 @@ public class ContaService {
 			}
 		}
 		
+		editada.getCliente_cpf().setCpf(contaEditada.getCliente_cpf().getCpf());
 		Cliente clienteAtualizado = clienteDao.save(editada.getCliente_cpf());
 		
 		contaEditada.setCliente_cpf(clienteAtualizado);

@@ -42,6 +42,25 @@ async function cadastrar() {
     return resposta;
 }
 
+async function alterar() {
+    const resposta = await fetch("http://localhost:8080/usuarios", {
+        method: "PUT",
+        headers: {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            codigo: Number(Icodigo.value),
+            nome: Inome.value,
+            perfil: Iperfil.value,
+            email: Iemail.value,
+            senha: Isenha.value
+        })
+    });
+
+    return resposta;
+}
+
 function limpar() {
     Icodigo.value = "";
     Inome.value = "";
@@ -52,20 +71,38 @@ function limpar() {
 
 formulario.addEventListener("submit", async function (event) {
     event.preventDefault();
-
-    try {
-        const resposta = await cadastrar();
     
-        if (resposta.ok) {
-            limpar();
-            alert("Usuário cadastrado com sucesso!")
-        } else {
-            alert("Erro. Código: " + resposta.status);
-            
+    if (modo === "alterar") {
+        try {
+            const resposta = await alterar();
+
+            if (resposta.ok) {
+                limpar();
+                alert("Usuário alterado com sucesso!");
+            } else {
+                alert("Erro. Código: " + resposta.status);
+            }
+
+        } catch (erro) {
+            console.log(erro);
         }
 
-    } catch (erro) {
-        console.log(erro);
+    } else {
+        try {
+            const resposta = await cadastrar();
+        
+            if (resposta.ok) {
+                limpar();
+                alert("Usuário cadastrado com sucesso!");
+            } else {
+                alert("Erro. Código: " + resposta.status);
+                
+            }
+    
+        } catch (erro) {
+            console.log(erro);
+        }
+
     }
     
 });
@@ -85,7 +122,6 @@ async function carregarDados() {
             Icodigo.value = dados["codigo"];
             Inome.value = dados["nome"];
             Iemail.value = dados["email"];
-            Isenha.value = dados["senha"];
             Iperfil.value = dados["perfil"];
 
         } else {

@@ -1,52 +1,62 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inclusão de Usuário</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="../../css/style.css">
+    <script src="../../js/header.js" defer></script>
     <script src="../../js/mascaras.js" defer></script>
     <script src="../../js/usuarios/cadastro.js" defer></script>
-    <title>Inclusão de Usuário</title>
 </head>
-<body>
-    <section class="painel registro-user">
-        <h1>Tela de Registro de Usuários</h1>
-        <h2>Registrar Usuário</h2>
-        <form>
-            <div class="campo">
-                <label for="codigo">Código</label>
-                <input id="codigo" name="codigo" type="number" max="9999" placeholder="Código" required>
+<body class="bg-subtle-danger">
+    <main class="container py-7">
+        <app-header></app-header>
+
+        <section class="card mb-7 overflow-hidden" style="background-color: var(--bs-red-800);">
+            <div class="card-body">
+                <h5 class="mb-4">Registrar Usuário</h5>
+                <form class="row g-5">
+                    <div class="col-12 md:col-3">
+                        <label class="form-label" for="codigo">Código</label>
+                        <input class="form-control" id="codigo" name="codigo" type="number" max="9999" placeholder="Código" required>
+                    </div>
+                    <div class="col-12 md:col-9">
+                        <label class="form-label" for="nome">Nome</label>
+                        <input class="form-control" id="nome" name="nome" type="text" maxlength="255" placeholder="Nome" required>
+                    </div>
+                    <div class="col-12 md:col-5">
+                        <label class="form-label" for="email">Email</label>
+                        <input class="form-control" id="email" name="email" type="email" maxlength="255" placeholder="Email" required>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <label class="form-label" for="senha">Senha</label>
+                        <input class="form-control" id="senha" name="senha" type="password" placeholder="Senha" required>
+                    </div>
+                    <div class="col-12 md:col-3">
+                        <label class="form-label" for="perfil">Perfil</label>
+                        <select class="form-control" id="perfil" name="perfil" required>
+                            <option value="" selected disabled>Selecione</option>
+                            <option value="GARCOM">Garçom</option>
+                            <option value="ADMINISTRADOR">Administrador</option>
+                            <option value="COZINHA">Cozinha</option>
+                            <option value="ATENDENTE_BALCAO">Atendente</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-4 mt-4">
+                        <div class="d-flex gap-4">
+                            <button type="submit" class="btn-solid theme-warning">Cadastrar</button>
+                            <a href="index.html" class="btn-outline theme-warning">Voltar</a>
+                        </div>
+                        <span class="text-white-50">
+                            Já cadastrado? <a href="index.html" class="theme-warning">Procurar Usuário</a>
+                        </span>
+                    </div>
+                </form>
             </div>
-            <div class="campo">
-                <label for="nome">Nome</label>
-                <input id="nome" name="nome" type="text" maxlength="255" placeholder="Nome" required>
-            </div>
-            <div class="campo">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" maxlength="255" placeholder="Email" required>
-            </div>
-            <div class="campo">
-                <label for="senha">Senha</label>
-                <input id="senha" name="senha" type="password" placeholder="Senha" required>
-            </div>
-            <div class="campo">
-                <label for="perfil">Perfil</label>
-                <select id="perfil" name="perfil" required>
-                    <option value="" selected>Selecione</option>
-                    <option value="GARCOM">Garçom</option>
-                    <option value="ADMINISTRADOR">Administrador</option>
-                    <option value="COZINHA">Cozinha</option>
-                    <option value="ATENDENTE_BALCAO">Atendente</option>
-                </select>
-            </div>
-            <div class="acoes">
-                <button type="submit">Cadastrar</button>
-                <div>
-                    <label>Já cadastrado?</label>
-                    <a href="index.html">Procurar Usuário</a>
-                </div>
-            </div>
-        </form>
-    </section>
+        </section>
+    </main>
 </body>
 </html>
