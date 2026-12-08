@@ -18,7 +18,7 @@ function formatar_celular(valor) {
         return numeros.replace(/(\d{2})(\d+)/, "$1 $2");
     }
 
-    return numeros.replace(/(\d{2})(\d{4, 5})(\d{4})/, "$1 $2-$3");
+    return numeros.replace(/(\d{2})(\d{4,5})(\d{4})/, "$1 $2-$3");
 }
 
 document.addEventListener("DOMContentLoaded", function () {

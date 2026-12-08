@@ -47,7 +47,10 @@ async function carregarDados() {
             Igorjeta.value = dados.gorjeta;
             Icozinha.value = dados.cozinha.toString();
         } else {
-            alert("Erro ao carregar os dados do item.");
+            const erro = await resposta.json().catch(function () {
+                return null;
+            }); 
+            alert(erro?.mensagem || "Erro. Status: " + resposta.status);
         }
     } catch (erro) {
         console.error(erro);
@@ -99,9 +102,10 @@ formTipo.addEventListener("submit", async function (evento) {
             alert("Tipo de item salvo com sucesso!");
             window.location.href = "index.html";
         } else {
-            // Pega o erro do GlobalExceptionHandler
-            const erro = await resposta.json();
-            alert(erro.mensagem || "Erro ao salvar os dados.");
+            const erro = await resposta.json().catch(function () {
+                return null;
+            }); 
+            alert(erro?.mensagem || "Erro. Status: " + resposta.status);
         }
     } catch (erro) {
         console.error(erro);

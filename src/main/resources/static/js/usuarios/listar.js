@@ -25,10 +25,10 @@ function desenharTabela(usuarios) {
 
         const colComandos = document.createElement("td");
         colComandos.innerHTML = 
-            `<div class="d-flex flex-wrap gap-4 theme-warning">
+            `<div class="d-flex flex-wrap gap-6 theme-warning">
                 <a href="form.html?modo=visualizar&codigo=${usuario.codigo}">Visualizar Usuario</a>
                 <a href="form.html?modo=alterar&codigo=${usuario.codigo}">Alterar Usuario</a>
-                <a href="#" onclick="excluirUsuario(${usuario.codigo})">Excluir Usuario</button>
+                <a href="#" onclick="excluirUsuario(${usuario.codigo})">Excluir Usuario</a>
             </div>`;
 
 
@@ -49,7 +49,10 @@ async function excluirUsuario(codigo) {
         alert("Operação realizada com sucesso!");
         carregarUsuarios();
     } else {
-        alert("Erro ao excluir. Status: " + resposta.status);
+        const erro = await resposta.json().catch(function () {
+            return null;
+        }); 
+        alert(erro?.mensagem || "Erro. Status: " + resposta.status);
     }
 }
 
@@ -61,7 +64,10 @@ async function carregarUsuarios() {
             const usuarios = await resposta.json();
             desenharTabela(usuarios);
         } else {
-            alert("Erro. Status: " + resposta.status)
+            const erro = await resposta.json().catch(function () {
+                return null;
+            }); 
+            alert(erro?.mensagem || "Erro. Status: " + resposta.status);
         }
  
     } catch (erro) {

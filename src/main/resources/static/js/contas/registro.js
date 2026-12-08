@@ -24,8 +24,8 @@ if (modo === "alterar") {
         campo.readOnly = true;
     });
     document.querySelector("select").disabled = true;
-    document.querySelector(".acoes button").hidden = true;
-    document.querySelector(".acoes label").hidden = true;
+    const btnSubmit = document.querySelector("button[type='submit']");
+    if (btnSubmit) btnSubmit.hidden = true;
 } else {
     const agora = new Date();
     Idata.value = agora.toLocaleDateString("en-CA");
@@ -122,8 +122,10 @@ formulario.addEventListener("submit", async function (evento) {
                 alert("Conta alterada com sucesso!");
                 limpar();
             } else {
-                const erro = await resposta_conta.json();
-                alert(erro.mensagem);
+                const erro = await resposta_conta.json().catch(function () {
+                    return null;
+                }); 
+                alert(erro?.mensagem || "Erro. Status: " + resposta_conta.status);
             }
 
         } catch (erro) {
@@ -144,8 +146,10 @@ formulario.addEventListener("submit", async function (evento) {
                 alert("Conta cadastrada com sucesso!");
                 limpar();
             } else {
-                const erro = await resposta_conta.json();
-                alert(erro.mensagem);
+                const erro = await resposta_conta.json().catch(function () {
+                    return null;
+                }); 
+                alert(erro?.mensagem || "Erro. Status: " + resposta_conta.status);
             }
     
         } catch (erro) {
