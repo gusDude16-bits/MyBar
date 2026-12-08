@@ -41,15 +41,25 @@ function desenharTabela(contas) {
         const colComandos = document.createElement("td");
 
         const podeAlterar = conta.status === "ABERTA"
-            ? `<a href="form.html?modo=alterar&id=${conta.id}">Alterar Conta</a>
-            <a href="#" onclick="excluirConta(event, ${conta.id})">Excluir Conta</a>
-            <a href="itens.html?id=${conta.id}">Lançar Item</a>
-            <a href="fechamento.html?id=${conta.id}">Fechar Conta</a>`
+            ? `<a href="form.html?modo=alterar&id=${conta.id}" title="Editar Conta">
+                <img src="../../img/edit.png" width="32">
+            </a>
+            <a href="#" onclick="excluirConta(event, ${conta.id}) title="Excluir Conta"">
+                <img src="../../img/remove.png" width="30">
+            </a>
+            <a href="itens.html?id=${conta.id}" title="Lançar Item">
+                <img src="../../img/lancar.png" width="32">
+            </a>
+            <a href="fechamento.html?id=${conta.id}" title="Fechar Conta">
+                <img src="../../img/close.png" width="32">
+            </a>`
             : "";
 
         colComandos.innerHTML = `
             <div class="d-flex flex-wrap gap-6 theme-warning">
-            <a href="form.html?modo=visualizar&id=${conta.id}">Visualizar Conta</a>
+            <a href="form.html?modo=visualizar&id=${conta.id}" title="Visualizar Conta">
+                <img src="../../img/view.png" width="32">
+            </a>
             ${podeAlterar}
             </div>
         `;
