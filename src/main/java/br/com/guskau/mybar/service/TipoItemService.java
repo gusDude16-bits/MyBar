@@ -1,5 +1,6 @@
 package br.com.guskau.mybar.service; // ajuste para o pacote de services do projeto
 
+import br.com.guskau.mybar.dao.IItemCardapio;
 import br.com.guskau.mybar.dao.ITipoItem;
 import br.com.guskau.mybar.model.TipoItem;
 import jakarta.transaction.Transactional;
@@ -17,11 +18,13 @@ import java.util.List;
 public class TipoItemService {
 
     private final ITipoItem tipoItemRepository;
-    // futuramente, se precisar checar vínculo na exclusão, pode entrar o repositório de ItemCardapio aqui
+    private final IItemCardapio itemCardapioRepository;
 
-    public TipoItemService(ITipoItem tipoItemRepository) {
+    public TipoItemService(ITipoItem tipoItemRepository, IItemCardapio itemCardapioRepository) {
         this.tipoItemRepository = tipoItemRepository;
+        this.itemCardapioRepository = itemCardapioRepository;
     }
+
 
     public List<TipoItem> pesquisar(String descricao) {
         if (descricao == null || descricao.trim().isEmpty()) {
@@ -79,8 +82,16 @@ public class TipoItemService {
     }
 
     private boolean possuiItemCardapioVinculado(Integer codigo) {
-        // TODO: plugar consulta do repositório de ItemCardapio quando estiver pronto
-        return false;
+        if (codigo == null) {
+            return false;
+        }
+
+        TipoItem tipoItem = tipoItemRepository.findById(codigo).orElse(null);
+        if (tipoItem == null) {
+            return false;
+        }
+
+        return itemCardapioRepository.existsByTipoItem(tipoItem);
     }
 
 
