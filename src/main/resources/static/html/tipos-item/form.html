@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../css/style.css">
+    <script src="../../js/tipos-item/form.js" defer></script>
+    <title>Cadastro de Tipo de Item</title>
+</head>
+<body>
+    <section class="painel">
+        <h1 id="titulo-tela">Novo Tipo de Item</h1>
+        <form id="form-tipo">
+            <div class="campo">
+                <label for="codigo">Código</label>
+                <input type="number" id="codigo" placeholder="Código (1 a 9999)" required min="1" max="9999">
+            </div>
+            <div class="campo">
+                <label for="descricao">Descrição</label>
+                <input type="text" id="descricao" placeholder="Ex: Bebida, Comida..." required maxlength="255">
+            </div>
+            <div class="campo">
+                <label for="gorjeta">Gorjeta (%)</label>
+                <input type="number" id="gorjeta" placeholder="Ex: 10.50" required step="0.01" min="0" max="100">
+            </div>
+            <div class="campo">
+                <label for="cozinha">Cozinha?</label>
+                <select id="cozinha" required>
+                    <option value="" selected disabled>Selecione</option>
+                    <option value="true">Sim</option>
+                    <option value="false">Não</option>
+                </select>
+            </div>
+            <div class="acoes">
+                <button type="submit" id="btn-salvar">Salvar</button>
+                <div>
+                    <a href="index.html">Voltar</a>
+                </div>
+            </div>
+        </form>
+    </section>
+</body>
+</html>
