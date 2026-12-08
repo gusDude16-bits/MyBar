@@ -47,17 +47,16 @@
                     </div>
                     <div class="col-12 md:col-4">
                         <label class="form-label" for="numero_conta">Número da Conta</label>
-                        <input class="form-control" type="number" id="numero_conta" placeholder="Número da Conta" name="numero_conta" max="999" maxlength="3" required>
+                        <input class="form-control" type="number" id="numero_conta" placeholder="Número da Conta" name="numero_conta" min="1" max="999" oninput="if(this.value.length > 3) this.value = this.value.slice(0, 3);" required>
                     </div>
                     <div class="col-12 md:col-4">
                         <label class="form-label" for="codigo_garcom">Código do Garçom</label>
-                        <input class="form-control" type="number" id="codigo_garcom" placeholder="Código do Garçom" name="codigo_garcom" max="9999" maxlength="4" required>
+                        <input class="form-control" type="number" id="codigo_garcom" placeholder="Código do Garçom" name="codigo_garcom" min="1" max="9999" oninput="if(this.value.length > 4) this.value = this.value.slice(0, 4);" required>
                     </div>
                     <div class="col-12 md:col-4">
                         <label class="form-label" for="senha">Senha</label>
-                        <input class="form-control" type="password" id="senha" placeholder="Senha" name="senha" max="9999" maxlength="4" required>
+                        <input class="form-control" type="password" id="senha" placeholder="Senha" name="senha" maxlength="4" required>
                     </div>
-
                     <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-4 mt-4">
                         <div class="d-flex gap-4">
                             <button type="submit" class="btn-solid theme-warning">Salvar</button>

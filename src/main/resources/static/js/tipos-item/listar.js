@@ -22,10 +22,11 @@ function desenharTabela(tipos) {
 
         const colComandos = document.createElement("td");
         colComandos.innerHTML = `
+            <div class="d-flex flex-wrap gap-6 theme-warning">
             <a href="form.html?modo=visualizar&codigo=${tipo.codigo}">Visualizar</a>
             <a href="form.html?modo=alterar&codigo=${tipo.codigo}">Alterar</a>
             <a href="javascript:void(0)" onclick="excluir(${tipo.codigo})">Excluir</a>
-        `;
+            </div>`;
 
         linha.append(colCodigo, colDescricao, colCozinha, colGorjeta, colComandos);
         corpoTabela.append(linha);
@@ -63,8 +64,10 @@ async function excluir(codigo) {
             alert("Tipo de item excluído com sucesso!");
             carregarTipos(); 
         } else {
-            const erro = await resposta.json();
-            alert(erro.mensagem || "Erro ao excluir.");
+            const erro = await resposta.json().catch(function () {
+                return null;
+            }); 
+            alert(erro?.mensagem || "Erro. Status: " + resposta.status);
         }
     } catch (erro) {
         console.error(erro);

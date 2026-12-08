@@ -48,7 +48,7 @@ function desenharTabela(contas) {
             : "";
 
         colComandos.innerHTML = `
-            <div class="d-flex flex-wrap gap-4 theme-warning">
+            <div class="d-flex flex-wrap gap-6 theme-warning">
             <a href="form.html?modo=visualizar&id=${conta.id}">Visualizar Conta</a>
             ${podeAlterar}
             </div>

@@ -19,8 +19,8 @@ if (modo === "alterar") {
         campo.readOnly = true;
     });
     document.querySelector("select").disabled = true;
-    document.querySelector(".acoes button").hidden = true;
-    document.querySelector(".acoes label").hidden = true;
+    const btnSubmit = document.querySelector("button[type='submit']");
+    if (btnSubmit) btnSubmit.hidden = true;
 }
 
 async function cadastrar() {
@@ -80,7 +80,10 @@ formulario.addEventListener("submit", async function (event) {
                 limpar();
                 alert("Usuário alterado com sucesso!");
             } else {
-                alert("Erro. Código: " + resposta.status);
+                const erro = await resposta.json().catch(function () {
+                    return null;
+                });
+                alert(erro?.mensagem || "Erro. Código: " + resposta.status);
             }
 
         } catch (erro) {
@@ -95,7 +98,10 @@ formulario.addEventListener("submit", async function (event) {
                 limpar();
                 alert("Usuário cadastrado com sucesso!");
             } else {
-                alert("Erro. Código: " + resposta.status);
+                const erro = await resposta.json().catch(function () {
+                    return null;
+                });
+                alert(erro?.mensagem || "Erro. Código: " + resposta.status);
                 
             }
     
@@ -125,7 +131,10 @@ async function carregarDados() {
             Iperfil.value = dados["perfil"];
 
         } else {
-            alert("Erro. Status: " + resposta.status);
+            const erro = await resposta.json().catch(function () {
+                return null;
+            });
+            alert(erro?.mensagem || "Erro. Código: " + resposta.status);
         }
 
     } catch (erro) {
