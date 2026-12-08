@@ -10,7 +10,7 @@ import br.com.guskau.mybar.dao.IItemCardapio;
 import br.com.guskau.mybar.dao.ITipoItem;
 import br.com.guskau.mybar.exception.DadosInvalidosException;
 import br.com.guskau.mybar.exception.JaExisteException;
-import br.com.guskau.mybar.exception.RecursoNaoEncontradoException;
+import br.com.guskau.mybar.exception.NaoEncontradoException;
 import br.com.guskau.mybar.model.ItemCardapio;
 import br.com.guskau.mybar.model.TipoItem;
 
@@ -45,7 +45,7 @@ public class ItemCardapioService {
         }
 
         return itemCardapioRepository.findById(codigo)
-                .orElseThrow(() -> new RecursoNaoEncontradoException(
+                .orElseThrow(() -> new NaoEncontradoException(
                         "Item do cardápio não encontrado para o código: " + codigo
                 ));
     }
@@ -57,7 +57,7 @@ public class ItemCardapioService {
         }
 
         TipoItem tipoPersistido = tipoItemRepository.findById(codigoTipo)
-                .orElseThrow(() -> new RecursoNaoEncontradoException(
+                .orElseThrow(() -> new NaoEncontradoException(
                         "Tipo de item não encontrado para o código: " + codigoTipo
                 ));
 
