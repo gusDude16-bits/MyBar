@@ -4,4 +4,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import br.com.guskau.mybar.model.Configuracao;
 
 public interface IConfiguracao extends JpaRepository<Configuracao, Integer> {
+	
 }

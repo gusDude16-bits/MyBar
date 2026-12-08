@@ -43,7 +43,7 @@ async function carregarConfiguracoes() {
             const config = await resposta.json();
             atualizarInterface(config);
         } else {
-            const erro = await resposta.json().catch((function () {
+            const erro = await resposta.json().catch(function () {
                 return null;
             });
             alert(erro?.mensagem || "Erro ao carregar configurações. Status: " + resposta.status);

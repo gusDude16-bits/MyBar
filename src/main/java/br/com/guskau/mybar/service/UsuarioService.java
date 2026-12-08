@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.com.guskau.mybar.dao.IConta;
+import br.com.guskau.mybar.dao.IPagamento;
 import br.com.guskau.mybar.dao.IUsuario;
 import br.com.guskau.mybar.exception.DadosInvalidosException;
 import br.com.guskau.mybar.exception.JaExisteException;
@@ -24,6 +25,9 @@ public class UsuarioService {
 	
 	@Autowired
 	private ConfiguracaoService config;
+	
+	@Autowired
+	private IPagamento pagamentoDao;
 	
 	private void validarSenhaForte(String senha) {
 		if (senha == null || senha.length() < 4) {
@@ -92,8 +96,9 @@ public class UsuarioService {
 		config.exigirModoGestao();
 		Usuario user = encontrarPorCodigo(codigo);
 		boolean possuiVinculo = contaDao.existsByGarcomAbertura_Codigo(codigo);
+		boolean possuiPagamento = pagamentoDao.existsByGarcomLancamento_CodigoOrAdministradorExclusao_Codigo(codigo, codigo);
 		
-		if (possuiVinculo) {
+		if (possuiVinculo || possuiPagamento) {
 			user.setAtivo(false);
 			dao.save(user);
 		} else {

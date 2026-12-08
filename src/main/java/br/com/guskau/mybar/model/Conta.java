@@ -1,5 +1,6 @@
 package br.com.guskau.mybar.model;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import br.com.guskau.mybar.model.enums.StatusConta;
@@ -40,6 +41,18 @@ public class Conta {
 	@ManyToOne
 	@JoinColumn(name = "garcom_abertura_id", referencedColumnName = "codigo", nullable = false)
 	private Usuario garcomAbertura;
+	
+	@Column(name = "data_fechamento")
+	private LocalDateTime dataFechamento;
+
+	@Column(name = "valor_ingresso", precision = 10, scale = 2)
+	private BigDecimal valorIngresso;
+
+	@Column(name = "valor_gorjeta", precision = 10, scale = 2)
+	private BigDecimal valorGorjeta;
+
+	@Column(name = "valor_total", precision = 10, scale = 2)
+	private BigDecimal valorTotal;
 
 	public Integer getId() {
 		return id;
@@ -88,5 +101,55 @@ public class Conta {
 	public void setGarcomAbertura(Usuario garcomAbertura) {
 	    this.garcomAbertura = garcomAbertura;
 	}
+
+	public LocalDateTime getDataAbertura() {
+		return dataAbertura;
+	}
+
+	public void setDataAbertura(LocalDateTime dataAbertura) {
+		this.dataAbertura = dataAbertura;
+	}
+
+	public Cliente getClienteCpf() {
+		return clienteCpf;
+	}
+
+	public void setClienteCpf(Cliente clienteCpf) {
+		this.clienteCpf = clienteCpf;
+	}
+
+	public LocalDateTime getDataFechamento() {
+		return dataFechamento;
+	}
+
+	public void setDataFechamento(LocalDateTime dataFechamento) {
+		this.dataFechamento = dataFechamento;
+	}
+
+	public BigDecimal getValorIngresso() {
+		return valorIngresso;
+	}
+
+	public void setValorIngresso(BigDecimal valorIngresso) {
+		this.valorIngresso = valorIngresso;
+	}
+
+	public BigDecimal getValorGorjeta() {
+		return valorGorjeta;
+	}
+
+	public void setValorGorjeta(BigDecimal valorGorjeta) {
+		this.valorGorjeta = valorGorjeta;
+	}
+
+	public BigDecimal getValorTotal() {
+		return valorTotal;
+	}
+
+	public void setValorTotal(BigDecimal valorTotal) {
+		this.valorTotal = valorTotal;
+	}
+	
+	
 	
 }
