@@ -13,19 +13,6 @@ const filtroSenha = document.querySelector("#filtro-senha");
 
 let itensCozinha = [];
 
-function mostrarAlerta(mensagem, tipo = "warning") {
-    if (!alertContainer) {
-        alert(mensagem);
-        return;
-    }
-    alertContainer.innerHTML = `
-        <div class="alert alert-${tipo} alert-dismissible fade show" role="alert">
-            ${mensagem}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
-        </div>
-    `;
-}
-
 function formatarDataHora(valor) {
     if (!valor) return "-";
     const data = new Date(valor);
@@ -75,7 +62,7 @@ async function acionarComando(idItem, comando) {
 
     // Valida se o usuário preencheu antes de enviar
     if (!codigoUser || !senhaUser) {
-        mostrarAlerta("Por favor, preencha seu código e senha antes de executar a ação.", "warning");
+        alert("Por favor, preencha seu código e senha antes de executar a ação.", "warning");
         return;
     }
 
@@ -92,15 +79,15 @@ async function acionarComando(idItem, comando) {
             const msg = comando === "receber"
                 ? `Pedido #${idItem} marcado como Recebido.`
                 : `Pedido #${idItem} marcado como Entregue.`;
-            mostrarAlerta(msg, "success");
+            alert(msg, "success");
             await carregarPedidosCozinha();
         } else {
             const erro = await resp.json().catch(() => ({}));
-            mostrarAlerta(erro.mensagem || `Não foi possível executar ${comando}.`, "danger");
+            alert(erro.mensagem || `Não foi possível executar ${comando}.`, "danger");
         }
     } catch (e) {
         console.error(e);
-        mostrarAlerta("Erro de conexão com o servidor.", "danger");
+        alert("Erro de conexão com o servidor.", "danger");
     }
 }
 
@@ -171,11 +158,11 @@ async function carregarPedidosCozinha() {
             );
             renderizarTabela();
         } else {
-            mostrarAlerta("Erro ao carregar pedidos da cozinha (status " + resp.status + ").", "danger");
+            alert("Erro ao carregar pedidos da cozinha (status " + resp.status + ").", "danger");
         }
     } catch (e) {
         console.error(e);
-        mostrarAlerta("Erro de conexão ao carregar pedidos da cozinha.", "danger");
+        alert("Erro de conexão ao carregar pedidos da cozinha.", "danger");
     }
 }
 
