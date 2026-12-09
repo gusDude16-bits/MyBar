@@ -1,5 +1,6 @@
 package br.com.guskau.mybar.dao;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -23,6 +24,12 @@ public interface IConta extends JpaRepository<Conta, Integer> {
 			@Param("cpf") String cpf, 
 			@Param("nome") String nome, 
 			@Param("status") StatusConta status
+	);
+	
+	@Query("SELECT c FROM Conta c WHERE c.status = br.com.guskau.mybar.model.enums.StatusConta.FECHADA AND c.dataFechamento BETWEEN :dataInicio AND :dataFim")
+	List<Conta> findContasFechadasPorPeriodo(
+	    @Param("dataInicio") LocalDateTime dataInicio,
+	    @Param("dataFim") LocalDateTime dataFim
 	);
 	
 	boolean existsByNumeroAndStatus(Integer numero, StatusConta status);

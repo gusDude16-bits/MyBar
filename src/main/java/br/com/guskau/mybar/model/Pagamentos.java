@@ -5,8 +5,12 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+
+import br.com.guskau.mybar.model.enums.FormaPagamento;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -51,6 +55,10 @@ public class Pagamentos {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String senhaUsuario;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "forma", nullable = false, length = 20)
+    private FormaPagamento forma;
+    
     public Integer getId() {
         return id;
     }
@@ -122,4 +130,13 @@ public class Pagamentos {
     public void setSenhaUsuario(String senhaUsuario) {
         this.senhaUsuario = senhaUsuario;
     }
+
+	public FormaPagamento getForma() {
+		return forma;
+	}
+
+	public void setForma(FormaPagamento forma) {
+		this.forma = forma;
+	}
+    
 }
