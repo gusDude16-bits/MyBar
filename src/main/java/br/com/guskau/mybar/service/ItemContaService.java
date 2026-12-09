@@ -249,7 +249,7 @@ public class ItemContaService {
     }
 
     @Transactional
-    public ItemConta entregarBar(Integer id) {
+    public ItemConta entregarBar(Integer id, Integer garcomCodigo, Integer atendenteCodigo, String atendenteSenha) {
         ItemConta item = buscarPorId(id);
 
         boolean isCozinha = item.getItemCardapio().getTipoItem() != null
@@ -265,6 +265,31 @@ public class ItemContaService {
 
         if (item.getDataHoraEntregaBar() != null) {
             throw new RequisicaoInvalidaException("Item já entregue");
+        }
+
+        if (garcomCodigo == null) {
+            throw new DadosInvalidosException("Código do garçom é obrigatório");
+        }
+
+        Usuario garcom = usuarioRepository.findById(garcomCodigo)
+                .filter(Usuario::isAtivo)
+                .orElseThrow(() -> new NaoEncontradoException("Garçom não encontrado ou inativo"));
+
+        if (garcom.getPerfil() != PerfilUsuario.GARCOM) {
+            throw new RequisicaoInvalidaException("Usuário informado não possui perfil de Garçom");
+        }
+
+        Usuario atendenteInformado = new Usuario();
+        atendenteInformado.setCodigo(atendenteCodigo);
+        atendenteInformado.setSenha(atendenteSenha);
+
+        Usuario atendente = validarUsuarioComSenha(
+                atendenteInformado,
+                "Atendente não encontrado ou inativo"
+        );
+
+        if (atendente.getPerfil() != PerfilUsuario.ATENDENTE_BALCAO) {
+            throw new RequisicaoInvalidaException("Usuário informado não possui perfil de Atendente");
         }
 
         item.setDataHoraEntregaBar(LocalDateTime.now());

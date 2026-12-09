@@ -58,7 +58,7 @@ public class ContaService {
 	public Conta salvarConta(Conta nova) {
 		config.exigirModoAtendimento();
 
-		if (nova.getGarcomAbertura() == null || nova.getCliente_cpf() == null || nova.getNumero() == null) {
+		if (nova.getGarcomAbertura() == null || nova.getClienteCpf() == null || nova.getNumero() == null) {
 			throw new RequisicaoInvalidaException("Requisição Inválida ao servidor.");
 		}
 		
@@ -83,7 +83,7 @@ public class ContaService {
 			throw new DadosInvalidosException("Usuário informado não é Garçom ou Administrador.");
 		}
 		
-		if (dao.existsByClienteCpf_CpfAndStatus(nova.getCliente_cpf().getCpf(), StatusConta.ABERTA)) {
+		if (dao.existsByClienteCpf_CpfAndStatus(nova.getClienteCpf().getCpf(), StatusConta.ABERTA)) {
 			throw new JaExisteException("Já existe uma conta aberta para este CPF.");
 		}
 		
@@ -91,9 +91,9 @@ public class ContaService {
 			throw new JaExisteException("Número de conta já utilizado em conta aberta.");
 		}
 		
-		Cliente cliente = clienteDao.save(nova.getCliente_cpf());
+		Cliente cliente = clienteDao.save(nova.getClienteCpf());
 
-		nova.setCliente_cpf(cliente);
+		nova.setClienteCpf(cliente);
 		nova.setGarcomAbertura(garcom);	
 		nova.setStatus(StatusConta.ABERTA);
 		
@@ -104,7 +104,7 @@ public class ContaService {
 	public Conta editarConta(Conta editada) {
 		config.exigirModoAtendimento();
 
-		if (editada.getId() == null || editada.getGarcomAbertura() == null || editada.getNumero() == null || editada.getCliente_cpf() == null) {
+		if (editada.getId() == null || editada.getGarcomAbertura() == null || editada.getNumero() == null || editada.getClienteCpf() == null) {
 			throw new RequisicaoInvalidaException("Requisição Inválida ao servidor");
 		}
 		
@@ -138,12 +138,12 @@ public class ContaService {
 			}
 		}
 		
-		editada.getCliente_cpf().setCpf(contaEditada.getCliente_cpf().getCpf());
-		Cliente clienteAtualizado = clienteDao.save(editada.getCliente_cpf());
+		editada.getClienteCpf().setCpf(contaEditada.getClienteCpf().getCpf());
+		Cliente clienteAtualizado = clienteDao.save(editada.getClienteCpf());
 		
-		contaEditada.setCliente_cpf(clienteAtualizado);
+		contaEditada.setClienteCpf(clienteAtualizado);
 		contaEditada.setGarcomAbertura(garcom);
-		contaEditada.setData_abertura(editada.getData_abertura());
+		contaEditada.setDataAbertura(editada.getDataAbertura());
 		contaEditada.setNumero(editada.getNumero());
 		
 		return dao.save(contaEditada);

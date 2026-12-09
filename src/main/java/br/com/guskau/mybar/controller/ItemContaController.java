@@ -78,7 +78,12 @@ public class ItemContaController {
     }
 
     @PutMapping("/{id}/bar/entregar")
-    public ResponseEntity<ItemConta> entregarBar(@PathVariable Integer id) {
-        return ResponseEntity.status(200).body(itemContaService.entregarBar(id));
+    public ResponseEntity<ItemConta> entregarBar(
+            @PathVariable Integer id,
+            @RequestParam Integer garcomCodigo,
+            @RequestParam Integer atendenteCodigo,
+            @RequestParam String atendenteSenha) {
+        return ResponseEntity.status(200).body(itemContaService.entregarBar(id, garcomCodigo, atendenteCodigo, atendenteSenha));
     }
+    
 }
