@@ -6,16 +6,20 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.com.guskau.mybar.dao.IConta;
+import br.com.guskau.mybar.dao.IItemConta;
 import br.com.guskau.mybar.dao.IPagamento;
 import br.com.guskau.mybar.dao.ITipoItem;
 import br.com.guskau.mybar.exception.DadosInvalidosException;
 import br.com.guskau.mybar.model.Conta;
+import br.com.guskau.mybar.model.ItemConta;
 import br.com.guskau.mybar.model.ItemTotalRelatorio;
 import br.com.guskau.mybar.model.Pagamentos;
 import br.com.guskau.mybar.model.RelatorioContasResponse;
@@ -33,16 +37,19 @@ public class RelatorioService {
     @Autowired
     private ITipoItem tipoItemDao;
 
+    @Autowired
+    private IItemConta itemContaDao;
+
     public RelatorioContasResponse gerarRelatorioPorPeriodo(LocalDate dataInicio, LocalDate dataFim) {
-    	LocalDateTime inicioPeriodo = dataInicio.atStartOfDay();
-        LocalDateTime fimPeriodo = dataFim.atTime(LocalTime.MAX);
-        
         if (dataInicio == null || dataFim == null) {
             throw new DadosInvalidosException("As datas inicial e final do período são obrigatórias.");
         }
         if (dataInicio.isAfter(dataFim)) {
             throw new DadosInvalidosException("A data inicial não pode ser posterior à data final.");
         }
+
+        LocalDateTime inicioPeriodo = dataInicio.atStartOfDay();
+        LocalDateTime fimPeriodo = dataFim.atTime(LocalTime.MAX);
 
         List<Conta> contas = contaDao.findContasFechadasPorPeriodo(inicioPeriodo, fimPeriodo);
         List<Pagamentos> pagamentos = pagamentoDao.findPagamentosAtivosPorPeriodo(inicioPeriodo, fimPeriodo);
@@ -52,6 +59,12 @@ public class RelatorioService {
         BigDecimal faturamentoTotal = BigDecimal.ZERO;
         BigDecimal totalIngressos = BigDecimal.ZERO;
         BigDecimal totalGorjetas = BigDecimal.ZERO;
+
+        // Mapa indexado pelo código do TipoItem para acumular os valores dos itens consumidos
+        Map<Integer, ItemTotalRelatorio> mapaPorTipoItem = new LinkedHashMap<>();
+        for (TipoItem tipo : tiposItens) {
+            mapaPorTipoItem.put(tipo.getCodigo(), new ItemTotalRelatorio(tipo.getDescricao(), BigDecimal.ZERO));
+        }
 
         for (Conta c : contas) {
             if (c.getValorTotal() != null) {
@@ -63,22 +76,34 @@ public class RelatorioService {
             if (c.getValorGorjeta() != null) {
                 totalGorjetas = totalGorjetas.add(c.getValorGorjeta());
             }
+
+            List<ItemConta> itensAtivos = itemContaDao.findByConta_IdAndAtivoTrue(c.getId());
+            for (ItemConta ic : itensAtivos) {
+                if (ic.getItemCardapio() != null
+                        && ic.getItemCardapio().getValor() != null
+                        && ic.getQuantidade() != null
+                        && ic.getItemCardapio().getTipoItem() != null) {
+
+                    BigDecimal subtotalItem = ic.getItemCardapio().getValor()
+                            .multiply(BigDecimal.valueOf(ic.getQuantidade()));
+
+                    TipoItem tipo = ic.getItemCardapio().getTipoItem();
+                    ItemTotalRelatorio linhaRelatorio = mapaPorTipoItem.computeIfAbsent(
+                            tipo.getCodigo(),
+                            k -> new ItemTotalRelatorio(tipo.getDescricao(), BigDecimal.ZERO)
+                    );
+                    linhaRelatorio.setValor(linhaRelatorio.getValor().add(subtotalItem));
+                }
+            }
         }
 
         BigDecimal ticketMedio = totalContas > 0
                 ? faturamentoTotal.divide(BigDecimal.valueOf(totalContas), 2, RoundingMode.HALF_UP)
                 : BigDecimal.ZERO;
 
-        // Lista com todos os Tipos de Itens cadastrados
-        List<ItemTotalRelatorio> totaisPorTipoItem = new ArrayList<>();
-        for (TipoItem tipo : tiposItens) {
-            totaisPorTipoItem.add(new ItemTotalRelatorio(tipo.getDescricao(), BigDecimal.ZERO));
-        }
+        List<ItemTotalRelatorio> totaisPorTipoItem = new ArrayList<>(mapaPorTipoItem.values());
 
-        // TODO: Após merge de ItensConta, percorrer os itens ativos das contas fechadas no período
-        // e somar (ic.quantidade * ic.item.valor) no ItemTotalRelatorio correspondente ao tipoItem.
-
-        // Lista de formas de pagamento 
+        // Lista de formas de pagamento
         List<ItemTotalRelatorio> totaisPorFormaPagamento = new ArrayList<>();
         ItemTotalRelatorio totalEspecie = new ItemTotalRelatorio("Dinheiro (Espécie)", BigDecimal.ZERO);
         ItemTotalRelatorio totalDebito = new ItemTotalRelatorio("Débito", BigDecimal.ZERO);

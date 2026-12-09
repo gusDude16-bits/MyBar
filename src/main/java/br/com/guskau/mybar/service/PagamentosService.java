@@ -1,6 +1,7 @@
 package br.com.guskau.mybar.service;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -11,12 +12,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import br.com.guskau.mybar.dao.IConta;
+import br.com.guskau.mybar.dao.IItemConta;
 import br.com.guskau.mybar.dao.IPagamento;
 import br.com.guskau.mybar.dao.IUsuario;
 import br.com.guskau.mybar.exception.DadosInvalidosException;
 import br.com.guskau.mybar.exception.NaoEncontradoException;
 import br.com.guskau.mybar.model.Configuracao;
 import br.com.guskau.mybar.model.Conta;
+import br.com.guskau.mybar.model.ItemConta;
 import br.com.guskau.mybar.model.Pagamentos;
 import br.com.guskau.mybar.model.ResumoFechamento;
 import br.com.guskau.mybar.model.Usuario;
@@ -32,6 +35,9 @@ public class PagamentosService {
 
     @Autowired
     private IConta contaDao;
+
+    @Autowired
+    private IItemConta itemContaDao;
 
     @Autowired
     private IUsuario usuarioDao;
@@ -88,19 +94,40 @@ public class PagamentosService {
 
         BigDecimal valorIngresso = BigDecimal.ZERO;
         if (conta.getClienteCpf() != null && conta.getClienteCpf().getSexo() != null) {
-            valorIngresso = (conta.getClienteCpf().getSexo() == SexoCliente.MASCULINO) ? cfg.getValorIngressoMasc() : cfg.getValorIngressoFemin();
+            valorIngresso = (conta.getClienteCpf().getSexo() == SexoCliente.MASCULINO)
+                    ? cfg.getValorIngressoMasc()
+                    : cfg.getValorIngressoFemin();
         }
 
-        // TODO: Quando ItensConta estiver pronto, somar valor dos itens e gorjeta aqui
+        List<ItemConta> itensAtivos = itemContaDao.findByConta_IdAndAtivoTrue(idConta);
         BigDecimal subtotalItens = BigDecimal.ZERO;
         BigDecimal valorGorjeta = BigDecimal.ZERO;
+
+        for (ItemConta item : itensAtivos) {
+            if (item.getItemCardapio() != null && item.getItemCardapio().getValor() != null && item.getQuantidade() != null) {
+                BigDecimal qtd = BigDecimal.valueOf(item.getQuantidade());
+                BigDecimal valorUnitario = item.getItemCardapio().getValor();
+                BigDecimal totalItem = valorUnitario.multiply(qtd);
+
+                subtotalItens = subtotalItens.add(totalItem);
+
+                if (item.getItemCardapio().getTipoItem() != null
+                        && item.getItemCardapio().getTipoItem().getGorjeta() != null) {
+                    BigDecimal percentualGorjeta = item.getItemCardapio().getTipoItem().getGorjeta();
+                    BigDecimal gorjetaItem = totalItem
+                            .multiply(percentualGorjeta)
+                            .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+                    valorGorjeta = valorGorjeta.add(gorjetaItem);
+                }
+            }
+        }
 
         BigDecimal valorTotal = valorIngresso.add(subtotalItens).add(valorGorjeta);
 
         List<Pagamentos> pagamentosAtivos = pagamentoDao.findByConta_IdAndAtivoTrueOrderByIdAsc(idConta);
         BigDecimal totalPago = BigDecimal.ZERO;
         for (Pagamentos p : pagamentosAtivos) {
-        	totalPago = totalPago.add(p.getValor());
+            totalPago = totalPago.add(p.getValor());
         }
 
         BigDecimal saldoRestante = valorTotal.subtract(totalPago);
@@ -116,6 +143,7 @@ public class PagamentosService {
         resumo.setPagamentos(pagamentosAtivos);
         return resumo;
     }
+
     @Transactional
     public Pagamentos lancarPagamento(Integer idConta, Pagamentos novoPagamento) {
         config.exigirModoAtendimento();
@@ -172,8 +200,8 @@ public class PagamentosService {
         validarGarcomOuAdmin(codigoGarcom, senhaGarcom);
 
         ResumoFechamento resumo = obterResumoFechamento(idConta);
-        BigDecimal valorTotal = (BigDecimal) resumo.getValorTotal();
-        BigDecimal totalPago = (BigDecimal) resumo.getTotalPago();
+        BigDecimal valorTotal = resumo.getValorTotal();
+        BigDecimal totalPago = resumo.getTotalPago();
 
         if (totalPago.compareTo(valorTotal) != 0) {
             throw new DadosInvalidosException(

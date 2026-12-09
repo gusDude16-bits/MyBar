@@ -25,5 +25,6 @@ public interface IItemCardapio extends JpaRepository<ItemCardapio, Integer> {
 	);
 
 	boolean existsByTipoItem(TipoItem tipoItem);
+	boolean existsByTipoItem_Codigo(Integer codigo);
 
 }

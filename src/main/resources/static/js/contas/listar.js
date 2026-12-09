@@ -44,7 +44,7 @@ function desenharTabela(contas) {
             ? `<a href="form.html?modo=alterar&id=${conta.id}" title="Editar Conta">
                 <img src="../../img/edit.png" width="32">
             </a>
-            <a href="#" onclick="excluirConta(event, ${conta.id}) title="Excluir Conta"">
+            <a href="#" onclick="excluirConta(event, ${conta.id})" title="Excluir Conta"">
                 <img src="../../img/remove.png" width="30">
             </a>
             <a href="itens.html?id=${conta.id}" title="Lançar Item">

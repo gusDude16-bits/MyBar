@@ -38,7 +38,7 @@ async function gerarRelatorio() {
         renderizarRelatorio(dados);
         document.getElementById('alert-container').innerHTML = '';
     } catch (error) {
-        exibirAlerta(error.message, 'danger');
+        alert(error.message, 'danger');
     }
 }
 
@@ -98,7 +98,7 @@ function formatarMoeda(valor) {
     return numero.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
-function exibirAlerta(mensagem, tipo = 'info') {
+function alert(mensagem, tipo = 'info') {
     document.getElementById('alert-container').innerHTML = `
         <div class="alert alert-${tipo} mb-5" role="alert">
             ${mensagem}

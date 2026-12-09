@@ -90,12 +90,7 @@ public class TipoItemService {
             return false;
         }
 
-        TipoItem tipoItem = tipoItemRepository.findById(codigo).orElse(null);
-        if (tipoItem == null) {
-            return false;
-        }
-
-        return itemCardapioRepository.existsByTipoItem(tipoItem);
+        return itemCardapioRepository.existsByTipoItem_Codigo(codigo);
     }
 
 
