@@ -13,7 +13,7 @@ import java.math.BigDecimal;
 public class ItemCardapio {
 
     @Id 
-    @Column(name = "codigo") //devo botar o limite de quatro digitos aqui ou eu deixo isso pra service mesmo? se sim, devo mudar no tipo item tbm?
+    @Column(name = "codigo") 
     private Integer codigo;
 
     @Column(name = "descricao", nullable = false, length = 255)
