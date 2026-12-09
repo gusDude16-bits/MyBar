@@ -63,15 +63,25 @@ public class ItemContaController {
     }
 
     @PutMapping("/{id}/cozinha/receber")
-    public ResponseEntity<ItemConta> receberCozinha(@PathVariable Integer id) {
-        return ResponseEntity.status(200).body(itemContaService.receberCozinha(id));
+    public ResponseEntity<ItemConta> receberCozinha(
+            @PathVariable Integer id,
+            @RequestParam Integer usuarioCodigo,
+            @RequestParam String usuarioSenha) {
+        
+        ItemConta item = itemContaService.receberCozinha(id, usuarioCodigo, usuarioSenha);
+        return ResponseEntity.ok(item);
     }
 
     @PutMapping("/{id}/cozinha/entregar")
-    public ResponseEntity<ItemConta> entregarCozinha(@PathVariable Integer id) {
-        return ResponseEntity.status(200).body(itemContaService.entregarCozinha(id));
+    public ResponseEntity<ItemConta> entregarCozinha(
+            @PathVariable Integer id,
+            @RequestParam Integer usuarioCodigo,
+            @RequestParam String usuarioSenha) {
+        
+        ItemConta item = itemContaService.entregarCozinha(id, usuarioCodigo, usuarioSenha);
+        return ResponseEntity.ok(item);
     }
-
+    
     @PutMapping("/{id}/bar/receber")
     public ResponseEntity<ItemConta> receberBar(@PathVariable Integer id) {
         return ResponseEntity.status(200).body(itemContaService.receberBar(id));

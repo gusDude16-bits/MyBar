@@ -199,8 +199,17 @@ public class ItemContaService {
     }
 
     @Transactional
-    public ItemConta receberCozinha(Integer id) {
+    public ItemConta receberCozinha(Integer id, Integer usuarioCodigo, String usuarioSenha) {
         ItemConta item = buscarPorId(id);
+
+        Usuario usuarioInformado = new Usuario();
+        usuarioInformado.setCodigo(usuarioCodigo);
+        usuarioInformado.setSenha(usuarioSenha);
+        Usuario cozinheiro = validarUsuarioComSenha(usuarioInformado, "Usuário da cozinha não encontrado ou inativo");
+
+        if (cozinheiro.getPerfil() != PerfilUsuario.COZINHA) {
+            throw new RequisicaoInvalidaException("Apenas funcionários da cozinha podem executar esta ação.");
+        }
 
         if (item.getItemCardapio().getTipoItem() == null
                 || !Boolean.TRUE.equals(item.getItemCardapio().getTipoItem().getCozinha())) {
@@ -216,8 +225,18 @@ public class ItemContaService {
     }
 
     @Transactional
-    public ItemConta entregarCozinha(Integer id) {
+    public ItemConta entregarCozinha(Integer id, Integer usuarioCodigo, String usuarioSenha) {
         ItemConta item = buscarPorId(id);
+
+        Usuario usuarioInformado = new Usuario();
+        usuarioInformado.setCodigo(usuarioCodigo);
+        usuarioInformado.setSenha(usuarioSenha);
+        
+        Usuario cozinheiro = validarUsuarioComSenha(usuarioInformado, "Usuário da cozinha não encontrado ou inativo");
+
+        if (cozinheiro.getPerfil() != PerfilUsuario.COZINHA) {
+            throw new RequisicaoInvalidaException("Apenas funcionários da cozinha podem executar esta ação.");
+        }
 
         if (item.getDataHoraRecebimentoCozinha() == null) {
             throw new RequisicaoInvalidaException("Item ainda não foi recebido pela cozinha");

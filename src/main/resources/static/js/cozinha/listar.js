@@ -7,6 +7,10 @@ const filtroStatus = document.querySelector("#filtro-status");
 const btnLimpar = document.querySelector("#btn-limpar");
 const tabelaCozinha = document.querySelector("#tabela-cozinha");
 
+// Adicionando as referências aos novos campos
+const filtroUsuario = document.querySelector("#filtro-usuario");
+const filtroSenha = document.querySelector("#filtro-senha");
+
 let itensCozinha = [];
 
 function mostrarAlerta(mensagem, tipo = "warning") {
@@ -65,8 +69,21 @@ function filtrarPedidos() {
 }
 
 async function acionarComando(idItem, comando) {
+    // Pega os valores das credenciais
+    const codigoUser = filtroUsuario.value;
+    const senhaUser = filtroSenha.value;
+
+    // Valida se o usuário preencheu antes de enviar
+    if (!codigoUser || !senhaUser) {
+        mostrarAlerta("Por favor, preencha seu código e senha antes de executar a ação.", "warning");
+        return;
+    }
+
     try {
-        const resp = await fetch(`${API_BASE}/itens-conta/${idItem}/cozinha/${comando}`, {
+        // Adiciona os parâmetros na URL
+        const url = `${API_BASE}/itens-conta/${idItem}/cozinha/${comando}?usuarioCodigo=${codigoUser}&usuarioSenha=${senhaUser}`;
+
+        const resp = await fetch(url, {
             method: "PUT",
             headers: { "Content-Type": "application/json" }
         });
@@ -170,6 +187,9 @@ formPesquisa?.addEventListener("submit", (e) => {
 btnLimpar?.addEventListener("click", () => {
     filtroConta.value = "";
     filtroStatus.value = "";
+    // Limpa também os campos de login ao clicar em limpar
+    filtroUsuario.value = "";
+    filtroSenha.value = "";
     renderizarTabela();
 });
 
