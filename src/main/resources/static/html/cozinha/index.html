@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela de Controle da Cozinha</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="../../css/style.css">
+    <script src="../../js/header.js" defer></script>
+    <script src="../../js/cozinha/listar.js" defer></script>
+</head>
+<body class="bg-subtle-danger">
+    <main class="container py-7">
+        <app-header></app-header>
+
+        <div id="alert-container"></div>
+
+        <section class="card mb-7" style="background-color: var(--bs-red-800);">
+            <div class="card-body">
+                <h5>Pesquisa por Contas</h5>
+                <form id="form-pesquisa-cozinha" class="row g-5">
+                    <div class="col-12 md:col-4">
+                        <label class="form-label" for="filtro-conta">Número Conta</label>
+                        <input class="form-control" id="filtro-conta" name="filtro-conta" type="number" min="1" max="9999" oninput="if(this.value.length > 4) this.value = this.value.slice(0, 4);" placeholder="Ex: 120">
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <label class="form-label" for="filtro-status">Status</label>
+                        <select class="form-control" id="filtro-status" name="filtro-status">
+                            <option value="" selected>Todos</option>
+                            <option value="Solicitado">Solicitado</option>
+                            <option value="Recebido">Recebido</option>
+                            <option value="Entregue">Entregue</option>
+                        </select>
+                    </div>
+                    <div class="col-12 d-flex gap-5">
+                        <button type="submit" class="btn-solid theme-warning">Pesquisar</button>
+                        <button type="button" id="btn-limpar" class="btn-outline theme-warning">Limpar</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="card" style="background-color: var(--bs-red-800);">
+            <div class="card-body">
+                <h5>Pedidos para a Cozinha</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Conta</th>
+                                <th>Tipo</th>
+                                <th>Descrição</th>
+                                <th>Data e Hora</th>
+                                <th>Status</th>
+                                <th>Comandos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-cozinha"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
