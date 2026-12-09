@@ -67,6 +67,15 @@
                 <h5 class="mb-4">Lançar Pagamento</h5>
                 <form class="row g-5" id="form-pagamento">
                     <div class="col-12 md:col-3">
+                        <label class="form-label" for="forma-pagamento">Forma de Pagamento</label>
+                        <select class="form-control" id="forma-pagamento" required>
+                            <option value="ESPECIE">Dinheiro (Espécie)</option>
+                            <option value="DEBITO">Débito</option>
+                            <option value="CREDITO">Crédito</option>
+                            <option value="PIX">Pix</option>
+                        </select>
+                    </div>
+                    <div class="col-12 md:col-3">
                         <label class="form-label" for="valor-pagamento">Valor Pago (R$)</label>
                         <input class="form-control" type="number" id="valor-pagamento" step="0.01" min="0.01" placeholder="Ex: 50.00" required>
                     </div>
@@ -78,8 +87,8 @@
                         <label class="form-label" for="senha-garcom">Senha Garçom</label>
                         <input class="form-control" type="password" id="senha-garcom" required>
                     </div>
-                    <div class="col-12 md:col-3 d-flex align-items-end">
-                        <button type="submit" class="btn-solid theme-warning w-100">Inserir Pagamento</button>
+                    <div class="col-12 d-flex justify-content-end">
+                        <button type="submit" class="btn-solid theme-warning">Inserir Pagamento</button>
                     </div>
                 </form>
             </div>
@@ -94,6 +103,7 @@
                             <tr>
                                 <th>Data</th>
                                 <th>Hora</th>
+                                <th>Forma</th>
                                 <th>Valor</th>
                                 <th>Garçom</th>
                                 <th>Excluir</th>

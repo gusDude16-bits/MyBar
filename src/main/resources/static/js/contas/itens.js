@@ -5,9 +5,10 @@ const tituloConta = document.querySelector("#titulo-conta");
 const infoCliente = document.querySelector("#info-cliente");
 const secaoLancarItem = document.querySelector("#secao-lancar-item");
 const formItemConta = document.querySelector("#form-item-conta");
-const selectItemCardapio = document.querySelector("#item-cardapio");
+const inputCodigoItem = document.querySelector("#codigo-item");
+const inputDescricaoItem = document.querySelector("#descricao-item");
+const inputValorUnitarioItem = document.querySelector("#valor-unitario-item");
 const inputQuantidade = document.querySelector("#quantidade-item");
-const inputObservacao = document.querySelector("#observacao-item");
 const inputCodGarcom = document.querySelector("#cod-garcom-item");
 const inputSenhaGarcom = document.querySelector("#senha-garcom-item");
 const subtotalConsumo = document.querySelector("#subtotal-consumo");
@@ -27,6 +28,31 @@ function obterStatusItem(item) {
     if (item.dataHoraRecebimentoCozinha || item.dataHoraRecebimentoBar) return "Recebido";
     return "Solicitado";
 }
+
+function preencherDadosItemPorCodigo() {
+    const codigoDigitado = Number(inputCodigoItem.value);
+
+    if (!codigoDigitado) {
+        inputDescricaoItem.value = "";
+        inputValorUnitarioItem.value = "";
+        return;
+    }
+
+    const itemEncontrado = itensCardapioCache.find(
+        item => Number(item.codigo) === codigoDigitado && item.ativo !== false
+    );
+
+    if (itemEncontrado) {
+        inputDescricaoItem.value = itemEncontrado.descricao || "";
+        inputValorUnitarioItem.value = formatarMoeda(itemEncontrado.valor);
+    } else {
+        inputDescricaoItem.value = "";
+        inputValorUnitarioItem.value = "";
+    }
+}
+
+inputCodigoItem.addEventListener("input", preencherDadosItemPorCodigo);
+inputCodigoItem.addEventListener("change", preencherDadosItemPorCodigo);
 
 async function carregarConta() {
     if (!contaId) {
@@ -65,16 +91,6 @@ async function carregarCardapio() {
         const resposta = await fetch(`${API_BASE}/itens-cardapio`);
         if (resposta.ok) {
             itensCardapioCache = await resposta.json();
-            selectItemCardapio.innerHTML = `<option value="">Selecione um item...</option>`;
-
-            itensCardapioCache
-                .filter(item => item.ativo !== false)
-                .forEach(item => {
-                    const option = document.createElement("option");
-                    option.value = item.codigo;
-                    option.textContent = `${item.codigo} - ${item.descricao} (${formatarMoeda(item.valor)})`;
-                    selectItemCardapio.append(option);
-                });
         }
     } catch (erro) {
         console.error("Erro ao carregar itens do cardápio:", erro);
@@ -109,9 +125,6 @@ function desenharTabelaItens(itens) {
         const tdSubtotal = document.createElement("td");
         tdSubtotal.textContent = formatarMoeda(subtotalItem);
 
-        const tdObs = document.createElement("td");
-        tdObs.textContent = item.observacao || "-";
-
         const tdStatus = document.createElement("td");
         tdStatus.textContent = statusTexto;
 
@@ -126,7 +139,7 @@ function desenharTabelaItens(itens) {
         btnCancelar.addEventListener("click", () => cancelarItem(item.id));
         tdCancelar.append(btnCancelar);
 
-        tr.append(tdItem, tdQtd, tdValorUnit, tdSubtotal, tdObs, tdStatus, tdGarcom, tdCancelar);
+        tr.append(tdItem, tdQtd, tdValorUnit, tdSubtotal, tdStatus, tdGarcom, tdCancelar);
         corpoItensConta.append(tr);
     });
 
@@ -191,9 +204,20 @@ formItemConta.addEventListener("submit", async function (evento) {
         return;
     }
 
+    const codigoItem = Number(inputCodigoItem.value);
+    const itemValido = itensCardapioCache.find(
+        item => Number(item.codigo) === codigoItem && item.ativo !== false
+    );
+
+    if (!itemValido) {
+        alert("Item do cardápio não encontrado ou inativo para o código informado.");
+        inputCodigoItem.focus();
+        return;
+    }
+
     const payload = {
         conta: { id: Number(contaId) },
-        itemCardapio: { codigo: Number(selectItemCardapio.value) },
+        itemCardapio: { codigo: codigoItem },
         quantidade: Number(inputQuantidade.value),
         quemLancou: {
             codigo: Number(inputCodGarcom.value),
@@ -213,8 +237,10 @@ formItemConta.addEventListener("submit", async function (evento) {
 
         if (resposta.ok) {
             alert("Item lançado na conta com sucesso!");
+            inputCodigoItem.value = "";
+            inputDescricaoItem.value = "";
+            inputValorUnitarioItem.value = "";
             inputQuantidade.value = "1";
-            if (inputObservacao) inputObservacao.value = "";
             inputSenhaGarcom.value = "";
             carregarItensConta();
         } else {

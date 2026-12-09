@@ -12,10 +12,18 @@ const valSaldo = document.querySelector("#val-saldo");
 const corpoPagamentos = document.querySelector("#corpo-pagamentos");
 const formPagamento = document.querySelector("#form-pagamento");
 const btnConcluir = document.querySelector("#btn-concluir-fechamento");
+
 const exibirSexo = {
-    "MASCULINO" : "Masculino",
-    "FEMININO" : "Feminino"
-}
+    "MASCULINO": "Masculino",
+    "FEMININO": "Feminino"
+};
+
+const exibirForma = {
+    "ESPECIE": "Dinheiro (Espécie)",
+    "DEBITO": "Débito",
+    "CREDITO": "Crédito",
+    "PIX": "Pix"
+};
 
 function formatarMoeda(valor) {
     return "R$ " + Number(valor ?? 0).toFixed(2).replace(".", ",");
@@ -26,7 +34,7 @@ function desenharPagamentos(pagamentos, contaFechada) {
 
     if (!pagamentos || pagamentos.length === 0) {
         const tr = document.createElement("tr");
-        tr.innerHTML = `<td colspan="5" class="text-center text-white-50">Nenhum pagamento registrado.</td>`;
+        tr.innerHTML = `<td colspan="6" class="text-center text-white-50">Nenhum pagamento registrado.</td>`;
         corpoPagamentos.append(tr);
         return;
     }
@@ -39,6 +47,9 @@ function desenharPagamentos(pagamentos, contaFechada) {
 
         const tdHora = document.createElement("td");
         tdHora.textContent = pag.hora || "";
+
+        const tdForma = document.createElement("td");
+        tdForma.textContent = exibirForma[pag.forma] || pag.forma || "-";
 
         const tdValor = document.createElement("td");
         tdValor.textContent = formatarMoeda(pag.valor);
@@ -59,7 +70,7 @@ function desenharPagamentos(pagamentos, contaFechada) {
             tdAcao.textContent = "-";
         }
 
-        tr.append(tdData, tdHora, tdValor, tdGarcom, tdAcao);
+        tr.append(tdData, tdHora, tdForma, tdValor, tdGarcom, tdAcao);
         corpoPagamentos.append(tr);
     });
 }
@@ -97,7 +108,7 @@ async function carregarResumo() {
                 btnConcluir.style.display = "none";
             }
         } else {
-            const erro = await resposta.json().catch(function() {
+            const erro = await resposta.json().catch(function () {
                 return null;
             });
             alert(erro?.mensagem || "Erro ao carregar fechamento.");
@@ -112,6 +123,7 @@ formPagamento.addEventListener("submit", async function (e) {
     e.preventDefault();
 
     const payload = {
+        forma: document.querySelector("#forma-pagamento").value,
         valor: Number(document.querySelector("#valor-pagamento").value),
         garcomLancamento: {
             codigo: Number(document.querySelector("#cod-garcom").value)
@@ -131,7 +143,7 @@ formPagamento.addEventListener("submit", async function (e) {
             formPagamento.reset();
             carregarResumo();
         } else {
-            const erro = await resposta.json().catch(function() {
+            const erro = await resposta.json().catch(function () {
                 return null;
             });
             alert(erro?.mensagem || "Erro ao inserir pagamento.");

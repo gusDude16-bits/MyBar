@@ -87,8 +87,8 @@ public class PagamentosService {
         Configuracao cfg = config.obterConfiguracao();
 
         BigDecimal valorIngresso = BigDecimal.ZERO;
-        if (conta.getCliente_cpf() != null && conta.getCliente_cpf().getSexo() != null) {
-            valorIngresso = (conta.getCliente_cpf().getSexo() == SexoCliente.MASCULINO) ? cfg.getValorIngressoMasc() : cfg.getValorIngressoFemin();
+        if (conta.getClienteCpf() != null && conta.getClienteCpf().getSexo() != null) {
+            valorIngresso = (conta.getClienteCpf().getSexo() == SexoCliente.MASCULINO) ? cfg.getValorIngressoMasc() : cfg.getValorIngressoFemin();
         }
 
         // TODO: Quando ItensConta estiver pronto, somar valor dos itens e gorjeta aqui

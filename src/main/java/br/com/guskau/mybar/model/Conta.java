@@ -3,6 +3,8 @@ package br.com.guskau.mybar.model;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import br.com.guskau.mybar.model.enums.StatusConta;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -31,12 +33,14 @@ public class Conta {
 	@Column(name = "status", length=20)
 	private StatusConta status;
 	
-	@Column(name = "data_abertura")
-	private LocalDateTime dataAbertura;
-	
 	@ManyToOne
-	@JoinColumn(name = "cliente_cpf", referencedColumnName = "cpf", nullable = false)
+	@JoinColumn(name = "cliente_cpf", nullable = false)
+	@JsonProperty("cliente_cpf")
 	private Cliente clienteCpf;
+
+	@Column(name = "data_abertura", nullable = false)
+	@JsonProperty("data_abertura")
+	private LocalDateTime dataAbertura;
 	
 	@ManyToOne
 	@JoinColumn(name = "garcom_abertura_id", referencedColumnName = "codigo", nullable = false)
@@ -76,22 +80,6 @@ public class Conta {
 
 	public void setStatus(StatusConta status) {
 		this.status = status;
-	}
-
-	public LocalDateTime getData_abertura() {
-		return dataAbertura;
-	}
-
-	public void setData_abertura(LocalDateTime data_abertura) {
-		this.dataAbertura = data_abertura;
-	}
-
-	public Cliente getCliente_cpf() {
-		return clienteCpf;
-	}
-
-	public void setCliente_cpf(Cliente cliente_cpf) {
-		this.clienteCpf = cliente_cpf;
 	}
 
 	public Usuario getGarcomAbertura() {
